@@ -3,7 +3,9 @@
 
 @use 'main{% if jekyll.environment == 'production' %}.bundle{% endif %}';
 
-/* 逝桜子 · 博客 — GPT 验收修复 2026-12-12
+/* 逝桜子 · 博客 — GPT 第二轮补改 2026-12-12
+   头像84px · 背景#F8F8F6/侧栏#F1F1EF再降暖 · 导航精简 · 文案收束
+   GPT 验收修复
    P0 深色完整变量/对比度 · P1 朱印链接/暖白玻璃/标题层级 · P2 导航无衬线 */
 :root {
   --seal: #b83b3b;
@@ -14,11 +16,11 @@
 
 /* ---------- 昼 ---------- */
 :root, :root[data-bs-theme='light'], html[data-mode='light'] {
-  --main-bg: #f7f5f0;
-  --sidebar-bg: #efede8;
-  --topbar-bg: rgba(247, 245, 240, 0.72);
-  --card-bg: #fdfcf9;
-  --card-hover-bg: #f3f1ea;
+  --main-bg: #f8f8f6;
+  --sidebar-bg: #f1f1ef;
+  --topbar-bg: rgba(248, 248, 246, 0.72);
+  --card-bg: #fdfdfc;
+  --card-hover-bg: #f2f2f0;
   --text-color: #2e2c29;
   --text-muted-color: #6f6a61;
   --text-muted-highlight-color: #4c4841;
@@ -150,3 +152,13 @@ blockquote { border-left-color: var(--seal) !important; }
 .home-intro .empty-note { margin-top: 2rem; }
 .home-intro .sign-off { margin-top: 2.5rem; letter-spacing: 0.1em; }
 #sidebar .site-title a, #sidebar .site-title { color: var(--heading-color) !important; }
+
+
+/* GPT 第二轮：头像缩至 84px */
+#sidebar #avatar { width: 5.25rem; height: 5.25rem; }
+#sidebar #avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* GPT 第二轮：导航精简，隐藏分类/标签/归档空页 */
+#sidebar .nav-item:has(> a[href$="/categories/"]),
+#sidebar .nav-item:has(> a[href$="/tags/"]),
+#sidebar .nav-item:has(> a[href$="/archives/"]) { display: none !important; }
