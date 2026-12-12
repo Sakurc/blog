@@ -58,34 +58,11 @@ blockquote { border-left-color: var(--seal) !important; }
 #sidebar .nav-link:active { transform: scale(0.97); }
 .card-wrapper.card { border-radius: 20px; }
 
-/* Neon 验收优化 2026-12-12 */
-:root{
-  --font-mincho:"Shippori Mincho","Noto Serif SC","Songti SC","Yu Mincho","Hiragino Mincho ProN",serif;
-  --bs-body-font-family:var(--font-mincho);
-  --main-bg:#f7f5f0;
-}
-html[data-mode='dark']{--main-bg:#151413;}
-body{font-family:var(--font-mincho);background-color:#f7f5f0;}
-html[data-mode='dark'] body{background-color:#151413;}
-@media (prefers-color-scheme:dark){html:not([data-mode='light']) body{background-color:#151413;}}
-h1,h2,h3,h4,.site-title,.site-subtitle{font-family:var(--font-mincho);letter-spacing:.08em;}
-/* 隐藏右侧栏，主栏 68ch 居中 */
-#panel-wrapper{display:none!important;}
-#main-wrapper{margin-left:auto!important;margin-right:auto!important;max-width:68ch!important;width:100%!important;float:none!important;}
-#main-wrapper>.container{max-width:68ch!important;}
-main{max-width:68ch;margin-inline:auto;}
-/* 隐藏搜索 */
-#search-wrapper,#search-trigger,#search-cancel,#search-result-wrapper{display:none!important;}
-/* 导航只留首页+返回主页（其余 tab 隐藏） */
-#sidebar .nav-item:not(:first-child):not(:last-child){display:none!important;}
-/* 页脚清主题字样 */
-footer .text-muted a[href*="chirpy"],footer a[href*="jekyll"],footer a[href*="cotes"]{display:none!important;}
-/* 链接激活态朱印红 */
-a:active,.content a:active,#sidebar .nav-item.active .nav-link{color:var(--seal)!important;}
-/* 玻璃只上悬浮层三件套：blur+saturate / 半透明边 / 内高光阴影 */
-#back-to-top{
-  background:var(--glass-bg)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
-  border:1px solid var(--glass-border)!important;box-shadow:var(--glass-shadow)!important;
-}
-#sidebar .nav-link:hover{background:rgba(184,59,59,.06);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;}
+/* 修复排版 2026-12-12：恢复 Chirpy 原生网格，仅保留降暖色/明朝/玻璃控件 */
+:root{--font-mincho:"Shippori Mincho","Noto Serif SC","Songti SC","Yu Mincho",serif;}
+body{font-family:var(--font-mincho);}
+h1,h2,h3,h4,.site-title,.site-subtitle{font-family:var(--font-mincho);}
+.site-title{letter-spacing:.04em;}
+#topbar-wrapper{background:rgba(247,245,240,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(175%);backdrop-filter:blur(18px) saturate(175%);}
+html[data-mode='dark'] #topbar-wrapper{background:rgba(21,20,19,.72)!important;}
+footer{background:transparent!important;}
