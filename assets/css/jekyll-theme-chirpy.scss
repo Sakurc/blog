@@ -330,3 +330,46 @@ footer .visitor-count {
   white-space: nowrap;
 }
 footer .visitor-count span { font-variant-numeric: tabular-nums; }
+
+/* 侧边栏文章汇总 2026-12-12：纸面细线 + 朱点，克制 */
+#sidebar .sidebar-summary {
+  padding: 1rem 1.5rem 0.25rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--main-border-color);
+  font-family: var(--font-sans);
+  animation: summary-in .6s cubic-bezier(.23,1,.32,1) both;
+}
+@keyframes summary-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+#sidebar .summary-head { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.7rem; }
+#sidebar .summary-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--seal); flex: none; }
+#sidebar .summary-title { font-size: 0.78rem; letter-spacing: 0.22em; color: var(--text-muted-color); }
+#sidebar .summary-archive {
+  margin-left: auto; font-size: 0.78rem; color: var(--text-muted-color);
+  text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s;
+}
+#sidebar .summary-archive:hover { color: var(--seal); border-bottom-color: var(--link-underline-color); }
+#sidebar .summary-empty {
+  font-family: var(--font-mincho); font-size: 0.88rem; line-height: 1.9;
+  color: var(--text-muted-color); margin: 0 0 0.75rem;
+}
+#sidebar .summary-recent, #sidebar .summary-cats { list-style: none; padding: 0; margin: 0 0 0.6rem; }
+#sidebar .summary-recent li { margin-bottom: 0.55rem; line-height: 1.45; }
+#sidebar .summary-recent a {
+  display: block; font-family: var(--font-mincho); font-size: 0.9rem;
+  color: var(--text-color); text-decoration: none;
+  background: linear-gradient(var(--link-underline-color), var(--link-underline-color)) left bottom / 0 1px no-repeat;
+  transition: background-size .3s cubic-bezier(.23,1,.32,1), color .2s;
+}
+#sidebar .summary-recent a:hover { color: var(--seal); background-size: 100% 1px; }
+#sidebar .summary-recent time { font-size: 0.72rem; color: var(--text-muted-color); font-variant-numeric: tabular-nums; }
+#sidebar .summary-cats li {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 0.82rem; padding: 0.22rem 0; border-bottom: 1px dotted var(--main-border-color);
+}
+#sidebar .summary-cats a { color: var(--text-muted-highlight-color); text-decoration: none; }
+#sidebar .summary-cats a:hover { color: var(--seal); }
+#sidebar .summary-count { font-variant-numeric: tabular-nums; color: var(--text-muted-color); }
+#sidebar .summary-total { font-size: 0.75rem; color: var(--text-muted-color); margin: 0 0 0.75rem; }
+@media (prefers-reduced-motion: reduce) { #sidebar .sidebar-summary { animation: none; } }
+#sidebar nav { flex-grow: 0 !important; }
+#sidebar .sidebar-summary { margin-bottom: auto; }
