@@ -31,3 +31,12 @@ html[data-mode='dark'] {
 .content a { color: var(--link-color); }
 .content a:hover { color: var(--seal); }
 blockquote { border-left-color: var(--seal) !important; }
+html { --main-bg: #f6f3ec; --sidebar-bg: #efe9dc; }
+body { background-color: #f6f3ec; }
+#sidebar { background-color: #efe9dc; }
+html[data-mode='dark'] body { background-color: #141312; }
+html[data-mode='dark'] #sidebar { background-color: #1c1a17; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode='light']) body { background-color: #141312; }
+  html:not([data-mode='light']) #sidebar { background-color: #1c1a17; }
+}
