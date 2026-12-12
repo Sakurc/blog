@@ -6,8 +6,6 @@
 /* 逝桜子 · 博客 — 简洁大气，稍带个人风格：和紙 / 朱印 / 樱 */
 :root {
   --seal: #b83b3b;
-}
-html[data-mode='light'] {
   --main-bg: #f6f3ec;
   --sidebar-bg: #efe9dc;
   --link-color: #8a2f2f;
@@ -15,10 +13,21 @@ html[data-mode='light'] {
 }
 html[data-mode='dark'] {
   --seal: #d94a4a;
+  --main-bg: #141312;
+  --sidebar-bg: #1c1a17;
   --link-color: #e08a8a;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode='light']) {
+    --seal: #d94a4a;
+    --main-bg: #141312;
+    --sidebar-bg: #1c1a17;
+    --link-color: #e08a8a;
+  }
 }
 ::selection { background: rgba(226, 155, 166, 0.35); }
 #sidebar .site-title { letter-spacing: 0.06em; }
 #sidebar .site-subtitle { letter-spacing: 0.12em; }
+.content a { color: var(--link-color); }
 .content a:hover { color: var(--seal); }
 blockquote { border-left-color: var(--seal) !important; }
