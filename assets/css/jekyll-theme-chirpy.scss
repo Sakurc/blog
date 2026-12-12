@@ -1,0 +1,24 @@
+---
+---
+
+@use 'main{% if jekyll.environment == 'production' %}.bundle{% endif %}';
+
+/* 逝桜子 · 博客 — 简洁大气，稍带个人风格：和紙 / 朱印 / 樱 */
+:root {
+  --seal: #b83b3b;
+}
+html[data-mode='light'] {
+  --main-bg: #f6f3ec;
+  --sidebar-bg: #efe9dc;
+  --link-color: #8a2f2f;
+  --link-underline-color: rgba(184, 59, 59, 0.35);
+}
+html[data-mode='dark'] {
+  --seal: #d94a4a;
+  --link-color: #e08a8a;
+}
+::selection { background: rgba(226, 155, 166, 0.35); }
+#sidebar .site-title { letter-spacing: 0.06em; }
+#sidebar .site-subtitle { letter-spacing: 0.12em; }
+.content a:hover { color: var(--seal); }
+blockquote { border-left-color: var(--seal) !important; }
