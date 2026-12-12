@@ -3,40 +3,58 @@
 
 @use 'main{% if jekyll.environment == 'production' %}.bundle{% endif %}';
 
-/* 逝桜子 · 博客 — 简洁大气，稍带个人风格：和紙 / 朱印 / 樱 */
+/* 逝桜子 · 博客 — 中性冷白/浅灰（降暖色），朱印点缀，液态玻璃控件 */
 :root {
   --seal: #b83b3b;
-  --main-bg: #f6f3ec;
-  --sidebar-bg: #efe9dc;
+  --main-bg: #fbfbfc;
+  --sidebar-bg: #f3f3f5;
   --link-color: #8a2f2f;
   --link-underline-color: rgba(184, 59, 59, 0.35);
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-shadow: 0 8px 32px rgba(11,11,12,0.08), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(11,11,12,0.05);
 }
 html[data-mode='dark'] {
-  --seal: #d94a4a;
-  --main-bg: #141312;
-  --sidebar-bg: #1c1a17;
-  --link-color: #e08a8a;
+  --seal: #d94a4a; --main-bg: #101012; --sidebar-bg: #17171a; --link-color: #e08a8a;
+  --glass-bg: rgba(28,28,32,0.55); --glass-border: rgba(255,255,255,0.16);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.18);
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-mode='light']) {
-    --seal: #d94a4a;
-    --main-bg: #141312;
-    --sidebar-bg: #1c1a17;
-    --link-color: #e08a8a;
+    --seal: #d94a4a; --main-bg: #101012; --sidebar-bg: #17171a; --link-color: #e08a8a;
+    --glass-bg: rgba(28,28,32,0.55); --glass-border: rgba(255,255,255,0.16);
   }
 }
-::selection { background: rgba(226, 155, 166, 0.35); }
+::selection { background: rgba(226,155,166,0.35); }
+html { --main-bg: #fbfbfc; --sidebar-bg: #f3f3f5; }
+body { background-color: #fbfbfc; }
+#sidebar { background-color: #f3f3f5; }
+html[data-mode='dark'] body { background-color: #101012; }
+html[data-mode='dark'] #sidebar { background-color: #17171a; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode='light']) body { background-color: #101012; }
+  html:not([data-mode='light']) #sidebar { background-color: #17171a; }
+}
 #sidebar .site-title { letter-spacing: 0.06em; }
 #sidebar .site-subtitle { letter-spacing: 0.12em; }
 .content a { color: var(--link-color); }
 .content a:hover { color: var(--seal); }
 blockquote { border-left-color: var(--seal) !important; }
-html { --main-bg: #f6f3ec; --sidebar-bg: #efe9dc; }
-body { background-color: #f6f3ec; }
-#sidebar { background-color: #efe9dc; }
-html[data-mode='dark'] body { background-color: #141312; }
-html[data-mode='dark'] #sidebar { background-color: #1c1a17; }
-@media (prefers-color-scheme: dark) {
-  html:not([data-mode='light']) body { background-color: #141312; }
-  html:not([data-mode='light']) #sidebar { background-color: #1c1a17; }
+#sidebar, #topbar-wrapper, #search-wrapper, .btn, .post-tag, #back-to-top {
+  background: var(--glass-bg) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
 }
+#topbar-wrapper { border-radius: 0 0 18px 18px; }
+#search-wrapper, .btn, .post-tag { border-radius: 999px; }
+#sidebar .nav-link { border-radius: 999px; transition: background .2s ease, transform .15s ease; }
+#sidebar .nav-link:hover, #sidebar .nav-item.active .nav-link {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 4px 16px rgba(11,11,12,0.06);
+}
+#sidebar .nav-link:active { transform: scale(0.97); }
+.card-wrapper.card { border-radius: 20px; }
