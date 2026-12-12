@@ -305,3 +305,28 @@ body::before {
   #mode-toggle, #back-to-top,
   #sidebar .sidebar-bottom a, #sidebar .sidebar-bottom button { transition: none; }
 }
+
+/* 阅读进度朱线：顶部 2px 暗朱红 */
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #a63d40;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 1050;
+  pointer-events: none;
+}
+:root[data-bs-theme='dark'] #reading-progress,
+html[data-mode='dark'] #reading-progress { background: #d64c4c; }
+
+/* 访问人数：页脚克制小字 */
+footer .visitor-count {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+footer .visitor-count span { font-variant-numeric: tabular-nums; }
