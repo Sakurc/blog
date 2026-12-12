@@ -3,66 +3,150 @@
 
 @use 'main{% if jekyll.environment == 'production' %}.bundle{% endif %}';
 
-/* 逝桜子 · 博客 — 中性冷白/浅灰（降暖色），朱印点缀，液态玻璃控件 */
+/* 逝桜子 · 博客 — GPT 验收修复 2026-12-12
+   P0 深色完整变量/对比度 · P1 朱印链接/暖白玻璃/标题层级 · P2 导航无衬线 */
 :root {
   --seal: #b83b3b;
+  --font-mincho: "Shippori Mincho", "Noto Serif SC", "Songti SC", "Yu Mincho", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+/* ---------- 昼 ---------- */
+:root, :root[data-bs-theme='light'], html[data-mode='light'] {
   --main-bg: #f7f5f0;
   --sidebar-bg: #efede8;
-  --link-color: #8a2f2f;
-  --link-underline-color: rgba(184, 59, 59, 0.35);
-  --glass-bg: rgba(255, 255, 255, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.75);
-  --glass-shadow: 0 8px 32px rgba(11,11,12,0.08), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(11,11,12,0.05);
+  --topbar-bg: rgba(247, 245, 240, 0.72);
+  --card-bg: #fdfcf9;
+  --card-hover-bg: #f3f1ea;
+  --text-color: #2e2c29;
+  --text-muted-color: #6f6a61;
+  --text-muted-highlight-color: #4c4841;
+  --heading-color: #1f1e1c;
+  --link-color: #b83b3b;
+  --link-underline-color: rgba(184, 59, 59, 0.4);
+  --main-border-color: rgba(31, 30, 28, 0.1);
+  --sidebar-border-color: rgba(31, 30, 28, 0.08);
+  --sidebar-muted-color: #5d594f;
+  --sidebar-active-color: #b83b3b;
+  --sidebar-hover-bg: rgba(255, 252, 246, 0.65);
+  --sidebar-btn-bg: rgba(255, 252, 246, 0.6);
+  --sidebar-btn-color: #5d594f;
+  --search-border-color: rgba(31, 30, 28, 0.14);
+  --search-icon-color: #8a857a;
+  --input-focus-border-color: rgba(184, 59, 59, 0.45);
+  --blockquote-border-color: #b83b3b;
+  --blockquote-text-color: #5d594f;
+  --glass-bg: rgba(255, 252, 246, 0.58);
+  --glass-border: rgba(255, 250, 240, 0.8);
+  --glass-shadow: 0 8px 32px rgba(74, 62, 48, 0.1),
+    inset 0 1px 0 rgba(255, 253, 248, 0.95),
+    inset 0 -1px 0 rgba(74, 62, 48, 0.06);
+  --bs-link-color: #b83b3b;
+  --bs-link-color-rgb: 184, 59, 59;
+  --bs-link-hover-color: #962e2e;
+  --bs-link-hover-color-rgb: 150, 46, 46;
 }
-html[data-mode='dark'] {
-  --seal: #d94a4a; --main-bg: #151413; --sidebar-bg: #1c1b19; --link-color: #e08a8a;
-  --glass-bg: rgba(28,28,32,0.55); --glass-border: rgba(255,255,255,0.16);
-  --glass-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.18);
+
+/* ---------- 夜（P0：完整变量，正文/侧栏/标题高对比） ---------- */
+@mixin dark-vars {
+  --seal: #e06565;
+  --main-bg: #151413;
+  --sidebar-bg: #1e1c1a;
+  --topbar-bg: rgba(21, 20, 19, 0.72);
+  --card-bg: #201e1c;
+  --card-hover-bg: #28251f;
+  --text-color: #e8e4dc;
+  --text-muted-color: #a8a29a;
+  --text-muted-highlight-color: #cfc9be;
+  --heading-color: #f4f1ea;
+  --link-color: #e06565;
+  --link-underline-color: rgba(224, 101, 101, 0.45);
+  --main-border-color: rgba(232, 228, 220, 0.12);
+  --sidebar-border-color: rgba(232, 228, 220, 0.1);
+  --sidebar-muted-color: #b5aea2;
+  --sidebar-active-color: #f0d9d9;
+  --sidebar-hover-bg: rgba(255, 248, 238, 0.08);
+  --sidebar-btn-bg: rgba(255, 248, 238, 0.08);
+  --sidebar-btn-color: #cfc9be;
+  --search-border-color: rgba(232, 228, 220, 0.2);
+  --search-icon-color: #a8a29a;
+  --input-focus-border-color: rgba(224, 101, 101, 0.55);
+  --blockquote-border-color: #e06565;
+  --blockquote-text-color: #c9c2b6;
+  --glass-bg: rgba(46, 41, 36, 0.55);
+  --glass-border: rgba(255, 244, 228, 0.18);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 244, 228, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  --bs-link-color: #e06565;
+  --bs-link-color-rgb: 224, 101, 101;
+  --bs-link-hover-color: #ef8a8a;
+  --bs-link-hover-color-rgb: 239, 138, 138;
 }
+:root[data-bs-theme='dark'], html[data-mode='dark'] { @include dark-vars; }
 @media (prefers-color-scheme: dark) {
-  html:not([data-mode='light']) {
-    --seal: #d94a4a; --main-bg: #151413; --sidebar-bg: #1c1b19; --link-color: #e08a8a;
-    --glass-bg: rgba(28,28,32,0.55); --glass-border: rgba(255,255,255,0.16);
-  }
+  :root:not([data-bs-theme='light']):not([data-mode='light']) { @include dark-vars; }
 }
-::selection { background: rgba(226,155,166,0.35); }
-html { --main-bg: #f7f5f0; --sidebar-bg: #efede8; }
-body { background-color: #f7f5f0; }
-#sidebar { background-color: #efede8; }
-html[data-mode='dark'] body { background-color: #151413; }
-html[data-mode='dark'] #sidebar { background-color: #1c1b19; }
-@media (prefers-color-scheme: dark) {
-  html:not([data-mode='light']) body { background-color: #151413; }
-  html:not([data-mode='light']) #sidebar { background-color: #1c1b19; }
-}
-#sidebar .site-title { letter-spacing: 0.06em; }
-#sidebar .site-subtitle { letter-spacing: 0.12em; }
-.content a { color: var(--link-color); }
-.content a:hover { color: var(--seal); }
+
+/* ---------- 基础 ---------- */
+::selection { background: rgba(226, 155, 166, 0.35); }
+body { background-color: var(--main-bg); color: var(--text-color); font-family: var(--font-mincho); }
+#sidebar { background-color: var(--sidebar-bg); }
+#main-wrapper, #core-wrapper { background-color: var(--main-bg); }
+h1, h2, h3, h4, .site-title, .site-subtitle { font-family: var(--font-mincho); color: var(--heading-color); }
+.site-title { letter-spacing: 0.04em; }
+#sidebar .site-subtitle { letter-spacing: 0.12em; color: var(--sidebar-muted-color); }
+footer { background: transparent !important; color: var(--text-muted-color); }
+
+/* P1 链接朱印红（覆盖 Bootstrap 蓝） */
+a, .content a, footer a { color: var(--link-color); }
+a:hover, .content a:hover, footer a:hover { color: var(--seal); }
+.content a { text-decoration-color: var(--link-underline-color); }
 blockquote { border-left-color: var(--seal) !important; }
+
+/* P2 导航无衬线 */
+#sidebar .nav-link, #topbar, #breadcrumb, .post-meta, footer {
+  font-family: var(--font-sans);
+}
+#sidebar .nav-link { letter-spacing: 0.02em; }
+
+/* P1 暖白液态玻璃（只上控件/悬浮层） */
+#topbar-wrapper {
+  background: var(--topbar-bg) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
 #back-to-top, #sidebar-trigger, #search-trigger {
   background: var(--glass-bg) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
+  color: var(--text-color);
 }
 #back-to-top { border-radius: 999px; }
 #sidebar .nav-link { border-radius: 999px; transition: background .2s ease, transform .15s ease; }
 #sidebar .nav-link:hover, #sidebar .nav-item.active .nav-link {
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(14px) saturate(170%);
-  backdrop-filter: blur(14px) saturate(170%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 4px 16px rgba(11,11,12,0.06);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: var(--glass-shadow);
 }
+#sidebar .nav-item.active .nav-link { color: var(--sidebar-active-color); }
 #sidebar .nav-link:active { transform: scale(0.97); }
-.card-wrapper.card { border-radius: 20px; }
+.card-wrapper.card { border-radius: 20px; background-color: var(--card-bg); }
 
-/* 修复排版 2026-12-12：恢复 Chirpy 原生网格，仅保留降暖色/明朝/玻璃控件 */
-:root{--font-mincho:"Shippori Mincho","Noto Serif SC","Songti SC","Yu Mincho",serif;}
-body{font-family:var(--font-mincho);}
-h1,h2,h3,h4,.site-title,.site-subtitle{font-family:var(--font-mincho);}
-.site-title{letter-spacing:.04em;}
-#topbar-wrapper{background:rgba(247,245,240,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(175%);backdrop-filter:blur(18px) saturate(175%);}
-html[data-mode='dark'] #topbar-wrapper{background:rgba(21,20,19,.72)!important;}
-footer{background:transparent!important;}
+/* P1 首页标题层级 */
+.home-intro { padding-top: 1.5rem; }
+.home-intro h1 {
+  font-size: clamp(2.6rem, 6vw, 3.6rem);
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.4rem;
+}
+.home-intro .lead { font-size: 1.12rem; line-height: 1.9; }
+.home-intro p { line-height: 1.9; margin-bottom: 1.1rem; }
+.home-intro .empty-note { margin-top: 2rem; }
+.home-intro .sign-off { margin-top: 2.5rem; letter-spacing: 0.1em; }
+#sidebar .site-title a, #sidebar .site-title { color: var(--heading-color) !important; }
