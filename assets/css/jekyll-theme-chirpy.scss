@@ -162,3 +162,82 @@ blockquote { border-left-color: var(--seal) !important; }
 #sidebar .nav-item:has(> a[href$="/categories/"]),
 #sidebar .nav-item:has(> a[href$="/tags/"]),
 #sidebar .nav-item:has(> a[href$="/archives/"]) { display: none !important; }
+
+/* ---------- Neon 4 手术 2026-12-12 ----------
+   侧栏215px透明去竖线 · 顶部留白 · 60ch/1.95 · 玻璃高光边 · 桌面竖排眉批
+   全部覆盖层，不动 Chirpy 网格结构 */
+@media (min-width: 850px) {
+  #sidebar {
+    width: 215px;
+    background: transparent;
+    border-right: none;
+    box-shadow: none;
+  }
+  #main-wrapper { margin-left: 215px; }
+}
+@media (min-width: 1650px) {
+  #sidebar { width: 215px; }
+  #main-wrapper { margin-left: 215px; }
+}
+
+/* 顶部留白 */
+.home-intro { padding-top: clamp(3.5rem, 9vh, 6.5rem); }
+@media (min-width: 850px) {
+  #core-wrapper main { padding-top: 2.25rem; }
+  .home-intro { padding-top: clamp(2.5rem, 6vh, 4.5rem); }
+}
+
+/* 正文行宽与行高 */
+.content { max-width: 60ch; }
+.content p, .home-intro .lead, .home-intro p { line-height: 1.95; }
+
+/* 玻璃高光边：上缘亮线 + 下缘暗线 */
+#back-to-top, #sidebar-trigger, #search-trigger,
+#sidebar .nav-link:hover, #sidebar .nav-item.active .nav-link {
+  border: 1px solid var(--glass-border);
+  border-top-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(74, 62, 48, 0.08),
+    0 8px 32px rgba(74, 62, 48, 0.1);
+}
+:root[data-bs-theme='dark'] #back-to-top,
+:root[data-bs-theme='dark'] #sidebar-trigger,
+:root[data-bs-theme='dark'] #search-trigger,
+:root[data-bs-theme='dark'] #sidebar .nav-link:hover,
+:root[data-bs-theme='dark'] #sidebar .nav-item.active .nav-link {
+  border-top-color: rgba(255, 244, 228, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 228, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* 桌面竖排眉批（右侧边注，移动端不显示） */
+@media (min-width: 1200px) {
+  body::after {
+    content: "進入混沌時代 · 一期一会";
+    position: fixed;
+    right: 1.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    letter-spacing: 0.42em;
+    font-family: var(--font-mincho);
+    font-size: 0.82rem;
+    color: var(--text-muted-color);
+    opacity: 0.75;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+/* Neon 手术补：215px 侧栏内收紧，防站名/副标题/底栏折行 */
+@media (min-width: 850px) {
+  #sidebar .profile-wrapper { padding-left: 1.5rem; padding-right: 0.75rem; }
+  #sidebar .site-title { font-size: 1.32rem; white-space: nowrap; }
+  #sidebar .site-subtitle { font-size: 0.8rem; letter-spacing: 0.03em; white-space: nowrap; }
+  #sidebar nav { padding-left: 0.5rem; padding-right: 0.5rem; }
+  #sidebar .sidebar-bottom { flex-wrap: nowrap !important; padding-left: 1rem; padding-right: 0.5rem; }
+  #sidebar .sidebar-bottom a, #sidebar .sidebar-bottom button { margin-right: 0.35rem; }
+}
