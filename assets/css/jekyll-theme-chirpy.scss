@@ -6,8 +6,8 @@
 /* 逝桜子 · 博客 — 中性冷白/浅灰（降暖色），朱印点缀，液态玻璃控件 */
 :root {
   --seal: #b83b3b;
-  --main-bg: #fbfbfc;
-  --sidebar-bg: #f3f3f5;
+  --main-bg: #f7f5f0;
+  --sidebar-bg: #efede8;
   --link-color: #8a2f2f;
   --link-underline-color: rgba(184, 59, 59, 0.35);
   --glass-bg: rgba(255, 255, 255, 0.55);
@@ -15,40 +15,39 @@
   --glass-shadow: 0 8px 32px rgba(11,11,12,0.08), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(11,11,12,0.05);
 }
 html[data-mode='dark'] {
-  --seal: #d94a4a; --main-bg: #101012; --sidebar-bg: #17171a; --link-color: #e08a8a;
+  --seal: #d94a4a; --main-bg: #151413; --sidebar-bg: #1c1b19; --link-color: #e08a8a;
   --glass-bg: rgba(28,28,32,0.55); --glass-border: rgba(255,255,255,0.16);
   --glass-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.18);
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-mode='light']) {
-    --seal: #d94a4a; --main-bg: #101012; --sidebar-bg: #17171a; --link-color: #e08a8a;
+    --seal: #d94a4a; --main-bg: #151413; --sidebar-bg: #1c1b19; --link-color: #e08a8a;
     --glass-bg: rgba(28,28,32,0.55); --glass-border: rgba(255,255,255,0.16);
   }
 }
 ::selection { background: rgba(226,155,166,0.35); }
-html { --main-bg: #fbfbfc; --sidebar-bg: #f3f3f5; }
-body { background-color: #fbfbfc; }
-#sidebar { background-color: #f3f3f5; }
-html[data-mode='dark'] body { background-color: #101012; }
-html[data-mode='dark'] #sidebar { background-color: #17171a; }
+html { --main-bg: #f7f5f0; --sidebar-bg: #efede8; }
+body { background-color: #f7f5f0; }
+#sidebar { background-color: #efede8; }
+html[data-mode='dark'] body { background-color: #151413; }
+html[data-mode='dark'] #sidebar { background-color: #1c1b19; }
 @media (prefers-color-scheme: dark) {
-  html:not([data-mode='light']) body { background-color: #101012; }
-  html:not([data-mode='light']) #sidebar { background-color: #17171a; }
+  html:not([data-mode='light']) body { background-color: #151413; }
+  html:not([data-mode='light']) #sidebar { background-color: #1c1b19; }
 }
 #sidebar .site-title { letter-spacing: 0.06em; }
 #sidebar .site-subtitle { letter-spacing: 0.12em; }
 .content a { color: var(--link-color); }
 .content a:hover { color: var(--seal); }
 blockquote { border-left-color: var(--seal) !important; }
-#sidebar, #topbar-wrapper, #search-wrapper, .btn, .post-tag, #back-to-top {
+#back-to-top, #sidebar-trigger, #search-trigger {
   background: var(--glass-bg) !important;
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   backdrop-filter: blur(18px) saturate(180%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
 }
-#topbar-wrapper { border-radius: 0 0 18px 18px; }
-#search-wrapper, .btn, .post-tag { border-radius: 999px; }
+#back-to-top { border-radius: 999px; }
 #sidebar .nav-link { border-radius: 999px; transition: background .2s ease, transform .15s ease; }
 #sidebar .nav-link:hover, #sidebar .nav-item.active .nav-link {
   background: var(--glass-bg);
@@ -58,3 +57,35 @@ blockquote { border-left-color: var(--seal) !important; }
 }
 #sidebar .nav-link:active { transform: scale(0.97); }
 .card-wrapper.card { border-radius: 20px; }
+
+/* Neon 验收优化 2026-12-12 */
+:root{
+  --font-mincho:"Shippori Mincho","Noto Serif SC","Songti SC","Yu Mincho","Hiragino Mincho ProN",serif;
+  --bs-body-font-family:var(--font-mincho);
+  --main-bg:#f7f5f0;
+}
+html[data-mode='dark']{--main-bg:#151413;}
+body{font-family:var(--font-mincho);background-color:#f7f5f0;}
+html[data-mode='dark'] body{background-color:#151413;}
+@media (prefers-color-scheme:dark){html:not([data-mode='light']) body{background-color:#151413;}}
+h1,h2,h3,h4,.site-title,.site-subtitle{font-family:var(--font-mincho);letter-spacing:.08em;}
+/* 隐藏右侧栏，主栏 68ch 居中 */
+#panel-wrapper{display:none!important;}
+#main-wrapper{margin-left:auto!important;margin-right:auto!important;max-width:68ch!important;width:100%!important;float:none!important;}
+#main-wrapper>.container{max-width:68ch!important;}
+main{max-width:68ch;margin-inline:auto;}
+/* 隐藏搜索 */
+#search-wrapper,#search-trigger,#search-cancel,#search-result-wrapper{display:none!important;}
+/* 导航只留首页+返回主页（其余 tab 隐藏） */
+#sidebar .nav-item:not(:first-child):not(:last-child){display:none!important;}
+/* 页脚清主题字样 */
+footer .text-muted a[href*="chirpy"],footer a[href*="jekyll"],footer a[href*="cotes"]{display:none!important;}
+/* 链接激活态朱印红 */
+a:active,.content a:active,#sidebar .nav-item.active .nav-link{color:var(--seal)!important;}
+/* 玻璃只上悬浮层三件套：blur+saturate / 半透明边 / 内高光阴影 */
+#back-to-top{
+  background:var(--glass-bg)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  border:1px solid var(--glass-border)!important;box-shadow:var(--glass-shadow)!important;
+}
+#sidebar .nav-link:hover{background:rgba(184,59,59,.06);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;}
