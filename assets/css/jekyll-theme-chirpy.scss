@@ -373,3 +373,13 @@ footer .visitor-count span { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { #sidebar .sidebar-summary { animation: none; } }
 #sidebar nav { flex-grow: 0 !important; }
 #sidebar .sidebar-summary { margin-bottom: auto; }
+
+/* 博客经验落地 2026-12-12：编辑式细节，克制玻璃不变 */
+::selection { background: rgba(226,155,166,.28); }
+:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; border-radius: 4px; }
+.content blockquote { border-left: 2px solid var(--seal); font-family: var(--font-mincho); }
+.content hr { border: 0; text-align: center; margin: 2.5em 0; }
+.content hr::after { content: "桜"; color: var(--seal); opacity: .55; font-size: .85rem; letter-spacing: 1em; }
+.content h2, .content h3 { letter-spacing: .04em; margin-top: 1.8em; }
+.content img { border-radius: 12px; }
+@media print { #sidebar, #topbar-wrapper, #reading-progress, footer { display: none !important; } }
