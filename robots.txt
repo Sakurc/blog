@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://sakurc.github.io/blog/sitemap-index.xml
