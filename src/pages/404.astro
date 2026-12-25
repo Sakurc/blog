@@ -1,35 +1,50 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
-import LinkButton from "@/components/LinkButton.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-const locale = Astro.currentLocale ?? config.site.lang;
-const t = useTranslations(locale);
+const locale = Astro.currentLocale ?? "en";
 ---
 
-<Layout title={`${t.notFound.title} | ${config.site.title}`}>
-  <Header />
-
-  <main
-    id="main-content"
-    class="app-layout my-1 flex flex-1 items-center justify-center"
-  >
-    <div class="mb-14 flex flex-col items-center justify-center">
-      <h1 class="text-accent text-9xl font-bold">404</h1>
-      <span aria-hidden="true"> ¯\_(ツ)_/¯ </span>
-      <p class="mt-4 text-2xl sm:text-3xl">{t.notFound.message}</p>
-      <LinkButton
-        href={getRelativeLocaleUrl(locale, "")}
-        class="my-6 text-lg underline decoration-dashed underline-offset-8"
-      >
-        {t.notFound.goHome}
-      </LinkButton>
-    </div>
+<Layout
+  title={`未找到页面 | ${config.site.title}`}
+  description="这里什么也没有。也许曾经有过。"
+>
+  <main id="main-content" class="not-found" tabindex="-1">
+    <span class="not-found-mark" aria-hidden="true">桜</span>
+    <h1>404</h1>
+    <p>这里什么也没有。也许曾经有过。</p>
+    <a href={getRelativeLocaleUrl(locale, "")}>回到首页</a>
   </main>
-
-  <Footer />
 </Layout>
+
+<style>
+  .not-found {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    max-width: 748px;
+    min-height: 70svh;
+    margin-inline: auto;
+    padding: 72px 24px;
+    color: var(--foreground);
+    font-family: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+  }
+
+  .not-found-mark { margin-bottom: 24px; color: var(--accent); font-size: 38px; opacity: 0.6; }
+  .not-found h1 { margin: 0; color: var(--muted-foreground); font-size: 14px; font-weight: 400; letter-spacing: 0.12em; }
+  .not-found p { margin: 16px 0 0; font-size: 18px; line-height: 1.9; }
+  .not-found a {
+    margin-top: 24px;
+    font-size: 14px;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.3em;
+  }
+  .not-found a:hover { color: var(--accent); }
+  .not-found a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+</style>

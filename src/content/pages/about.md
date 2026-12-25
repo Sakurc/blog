@@ -5,9 +5,13 @@ description: "桜非存 (@ShiseiOko) 的个人页面。Telegram @RealSakural · 
 
 ## 桜非存
 
-@ShiseiOko
+我是桜非存，也用 @ShiseiOko 这个名字。
 
 进入混沌时代 — Entering the Age of Chaos
+
+偶尔写文章，偶尔折腾一些没什么用的东西。这里留下当时想写的，慢慢积起来。
+
+写下来的只是当时的想法。我随时可能推翻旧文，也可能回来改几句话。
 
 ## 联系方式
 

@@ -7,9 +7,10 @@ import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
 import config from "@/config";
 
-const locale = Astro.currentLocale ?? config.site.lang;
+const locale = Astro.currentLocale ?? "en";
 const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
+const latestPost = sortedPosts[0];
 const homePath = getRelativeLocaleUrl(locale, "");
 const rssPath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`;
 
@@ -60,8 +61,7 @@ const formatDate = (date: Date) =>
       </a>
 
       <nav class="beta-navigation text-muted-foreground" aria-label="主导航">
-        <a href={getRelativeLocaleUrl(locale, "posts")}>Posts</a>
-        <a href={getRelativeLocaleUrl(locale, "tags")}>Tags</a>
+        <a href={getRelativeLocaleUrl(locale, "posts")}>文章</a>
         <a href={getRelativeLocaleUrl(locale, "about")}>关于</a>
         <button
           id="theme-btn"
@@ -75,6 +75,8 @@ const formatDate = (date: Date) =>
       </nav>
     </header>
 
+    <p class="beta-intro text-muted-foreground">进入混沌时代。偶尔写点东西。</p>
+
     <main
       id="main-content"
       data-layout="index"
@@ -83,6 +85,19 @@ const formatDate = (date: Date) =>
       tabindex="-1"
       aria-label="文章列表"
     >
+      {
+        latestPost && (
+          <p
+            class="beta-excerpt text-muted-foreground"
+            aria-label={`最新文章《${latestPost.data.title}》摘录`}
+          >
+            {latestPost.data.description}
+          </p>
+        )
+      }
+      {sortedPosts.length === 0 && (
+        <p class="beta-empty text-muted-foreground">还没有文章。等想写的时候再写。</p>
+      )}
       {
         years.map(year => (
           <section class="beta-year-group" aria-labelledby={`year-${year}`}>
@@ -257,8 +272,21 @@ const formatDate = (date: Date) =>
   .beta-main {
     flex: 1;
     min-width: 0;
-    padding-top: 88px;
+    padding-top: 64px;
     padding-bottom: 64px;
+  }
+
+  .beta-intro {
+    margin: 12px 0 0 50px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .beta-excerpt,
+  .beta-empty {
+    margin: 0 0 40px;
+    font-size: 15px;
+    line-height: 1.9;
   }
 
   .beta-year-group + .beta-year-group {
@@ -296,12 +324,12 @@ const formatDate = (date: Date) =>
     grid-template-columns: 3.5rem minmax(0, 1fr);
     align-items: baseline;
     column-gap: 22px;
-    min-height: 50px;
-    padding-block: 11px;
+    min-height: 48px;
+    padding-block: 10px;
   }
 
   .beta-date {
-    font-size: 13px;
+    font-size: 14px;
     line-height: 28px;
     white-space: nowrap;
   }
@@ -317,6 +345,21 @@ const formatDate = (date: Date) =>
     white-space: nowrap;
   }
 
+  .beta-post-title,
+  .beta-date {
+    transition: color 180ms ease;
+  }
+
+  .beta-post-row:hover .beta-post-title,
+  .beta-post-row:focus-within .beta-post-title {
+    color: var(--accent);
+  }
+
+  .beta-post-row:hover .beta-date,
+  .beta-post-row:focus-within .beta-date {
+    color: var(--foreground);
+  }
+
   .beta-footer {
     display: flex;
     align-items: center;
@@ -324,7 +367,7 @@ const formatDate = (date: Date) =>
     gap: 16px;
     padding-top: 48px;
     padding-bottom: 32px;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.6;
   }
 
@@ -377,8 +420,12 @@ const formatDate = (date: Date) =>
     }
 
     .beta-main {
-      padding-top: 68px;
+      padding-top: 48px;
       padding-bottom: 48px;
+    }
+
+    .beta-intro {
+      margin-left: 41px;
     }
 
     .beta-year {
@@ -422,6 +469,13 @@ const formatDate = (date: Date) =>
 
     .beta-site-title {
       font-size: 17px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .beta-post-title,
+    .beta-date {
+      transition: none;
     }
   }
 </style>
