@@ -1,115 +1,430 @@
 ---
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import IconRss from "@/assets/icons/IconRss.svg";
-import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
-import Socials from "@/components/Socials.astro";
-import Card from "@/components/Card.astro";
-import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
-import { useTranslations } from "@/i18n";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { toTransitionName } from "@/utils/toTransitionName";
 import config from "@/config";
 
-const { socials, posts: postsConfig } = config;
-
 const locale = Astro.currentLocale ?? config.site.lang;
-const t = useTranslations(locale);
-
 const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 const homePath = getRelativeLocaleUrl(locale, "");
+const rssPath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`;
+
+const yearFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: config.site.timezone,
+  year: "numeric",
+});
+
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: config.site.timezone,
+  month: "2-digit",
+  day: "2-digit",
+});
+
+const postsByYear = new Map<number, typeof sortedPosts>();
+
+for (const post of sortedPosts) {
+  const year = Number(yearFormatter.format(post.data.pubDatetime));
+  const group = postsByYear.get(year) ?? [];
+  group.push(post);
+  postsByYear.set(year, group);
+}
+
+const years = [...postsByYear.keys()].sort((a, b) => b - a);
+
+const formatDate = (date: Date) =>
+  dateFormatter.format(date).replace("/", ".");
 ---
 
 <Layout>
-  <Header />
-  <main
-    id="main-content"
-    data-layout="index"
-    data-home-path={homePath}
-    class="app-layout my-1"
+  <a
+    href="#main-content"
+    class="beta-skip bg-background text-foreground"
   >
-    <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        桜非存
-      </h1>{" "}
-      <a
-        target="_blank"
-        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="inline-block"
-        aria-label="RSS Feed"
-        title="RSS Feed"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS Feed</span>
+    跳转到正文
+  </a>
+
+  <div class="beta-shell bg-background text-foreground">
+    <header class="beta-header">
+      <a href={homePath} class="beta-brand" aria-label="桜非存首页">
+        <span
+          class="beta-avatar bg-muted text-accent"
+          aria-hidden="true"
+        >
+          桜
+        </span>
+        <h1 class="beta-site-title">桜非存</h1>
       </a>
 
-
-      {
-        socials.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-              {t.home.socialLinks}:
-            </div>
-            <Socials />
-          </div>
-        )
-      }
-    </section>
-
-    {
-      featuredPosts.length > 0 && (
-        <section
-          id="featured"
-          class:list={[
-            "pt-12 pb-6",
-            { "border-border border-b": recentPosts.length > 0 },
-          ]}
+      <nav class="beta-navigation text-muted-foreground" aria-label="主导航">
+        <a href={getRelativeLocaleUrl(locale, "posts")}>Posts</a>
+        <a href={getRelativeLocaleUrl(locale, "tags")}>Tags</a>
+        <a href={getRelativeLocaleUrl(locale, "about")}>关于</a>
+        <button
+          id="theme-btn"
+          type="button"
+          class="beta-theme-button text-foreground"
+          aria-label="切换深浅主题"
+          title="切换深浅主题"
         >
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.featured}
-          </h2>
-          <ul>
-            {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
+          <span class="beta-theme-mark" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </header>
 
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.recentPosts}
-          </h2>
-          <ul>
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
+    <main
+      id="main-content"
+      data-layout="index"
+      data-home-path={homePath}
+      class="beta-main"
+      tabindex="-1"
+      aria-label="文章列表"
+    >
+      {
+        years.map(year => (
+          <section class="beta-year-group" aria-labelledby={`year-${year}`}>
+            <h2 id={`year-${year}`} class="beta-year">
+              {year}
+            </h2>
+            <ul class="beta-posts">
+              {postsByYear.get(year)!.map(({ id, filePath, data }) => (
+                <li class="beta-post-row">
+                  <time
+                    class="beta-date text-muted-foreground"
+                    datetime={data.pubDatetime.toISOString()}
+                  >
+                    {formatDate(data.pubDatetime)}
+                  </time>
+                  <a
+                    href={getPostUrl(id, filePath, locale)}
+                    class="beta-post-title"
+                    transition:name={toTransitionName(id)}
+                  >
+                    {data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </main>
 
-    <div class="my-8 text-center">
-      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
-        {t.home.allPosts}
-        <IconArrowRight class="inline-block rtl:-rotate-180" />
-      </LinkButton>
-    </div>
-  </main>
-  <Footer />
+    <footer class="beta-footer text-muted-foreground">
+      <nav class="beta-footer-links" aria-label="站内链接">
+        <a href={getRelativeLocaleUrl(locale, "search")}>搜索</a>
+        <span aria-hidden="true">/</span>
+        <a href={getRelativeLocaleUrl(locale, "tags")}>标签</a>
+        <span aria-hidden="true">/</span>
+        <a href={rssPath}>RSS</a>
+      </nav>
+
+      <nav class="beta-footer-links" aria-label="社交与联系">
+        <a href="https://github.com/Sakurc">GitHub</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://x.com/shiseioko">X</a>
+        <span aria-hidden="true">/</span>
+        <a href="mailto:shiseioko@gmail.com">Email</a>
+      </nav>
+    </footer>
+  </div>
 </Layout>
+
+<style>
+  .beta-shell {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    max-width: 748px;
+    margin-inline: auto;
+    padding-inline: 24px;
+    font-family:
+      Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", "SimSun",
+      serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .beta-shell a {
+    text-decoration: none;
+    text-underline-offset: 0.25em;
+  }
+
+  .beta-shell a:hover {
+    color: var(--accent);
+  }
+
+  .beta-shell a:focus-visible,
+  .beta-theme-button:focus-visible,
+  .beta-skip:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+    border-radius: 3px;
+  }
+
+  .beta-skip {
+    position: fixed;
+    z-index: 50;
+    top: 12px;
+    left: 16px;
+    padding: 10px 16px;
+    transform: translateY(calc(-100% - 24px));
+  }
+
+  .beta-skip:focus {
+    transform: translateY(0);
+  }
+
+  .beta-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 52px;
+  }
+
+  .beta-brand {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .beta-avatar {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .beta-site-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+  }
+
+  .beta-navigation {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .beta-navigation > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .beta-theme-button {
+    display: grid;
+    width: 32px;
+    height: 44px;
+    flex-shrink: 0;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .beta-theme-mark {
+    display: block;
+    box-sizing: border-box;
+    width: 15px;
+    height: 15px;
+    border: 1px solid var(--foreground);
+    border-radius: 50%;
+    background: linear-gradient(
+      90deg,
+      var(--foreground) 50%,
+      var(--background) 50%
+    );
+    transform: rotate(-35deg);
+  }
+
+  .beta-main {
+    flex: 1;
+    min-width: 0;
+    padding-top: 88px;
+    padding-bottom: 64px;
+  }
+
+  .beta-year-group + .beta-year-group {
+    margin-top: 48px;
+  }
+
+  .beta-year,
+  .beta-date {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .beta-year {
+    margin: 0 0 20px;
+    color: var(--foreground);
+    color: color-mix(in srgb, var(--foreground) 82%, var(--accent));
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.025em;
+  }
+
+  :global([data-theme="dark"]) .beta-year {
+    color: var(--muted-foreground);
+  }
+
+  .beta-posts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .beta-post-row {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 22px;
+    min-height: 50px;
+    padding-block: 11px;
+  }
+
+  .beta-date {
+    font-size: 13px;
+    line-height: 28px;
+    white-space: nowrap;
+  }
+
+  .beta-post-title {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .beta-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 48px;
+    padding-bottom: 32px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .beta-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .beta-footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+
+  .beta-footer-links span {
+    color: var(--muted-foreground);
+    opacity: 0.55;
+  }
+
+  @media (max-width: 639px) {
+    .beta-header {
+      gap: 12px;
+      padding-top: 28px;
+    }
+
+    .beta-brand {
+      gap: 9px;
+    }
+
+    .beta-avatar {
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+    }
+
+    .beta-site-title {
+      font-size: 19px;
+      letter-spacing: 0.04em;
+    }
+
+    .beta-navigation {
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    .beta-theme-button {
+      width: 26px;
+    }
+
+    .beta-main {
+      padding-top: 68px;
+      padding-bottom: 48px;
+    }
+
+    .beta-year {
+      margin-bottom: 18px;
+      font-size: 20px;
+    }
+
+    .beta-post-row {
+      grid-template-columns: 3.25rem minmax(0, 1fr);
+      column-gap: 14px;
+    }
+
+    .beta-post-title {
+      overflow: visible;
+      font-size: 17px;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
+    .beta-footer {
+      flex-wrap: wrap;
+      row-gap: 8px;
+      padding-top: 40px;
+      padding-bottom: 24px;
+    }
+
+    .beta-footer-links {
+      gap: 8px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .beta-shell {
+      padding-inline: 18px;
+    }
+
+    .beta-navigation {
+      gap: 9px;
+      font-size: 12px;
+    }
+
+    .beta-site-title {
+      font-size: 17px;
+    }
+  }
+</style>
 
 <script>
   document.addEventListener("astro:page-load", () => {
