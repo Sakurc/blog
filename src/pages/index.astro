@@ -149,9 +149,10 @@ const formatDate = (date: Date) =>
 
     <p class="beta-credit text-muted-foreground">
       鸣谢：感谢 <a
-        href="https://x.com/mizorewww"
+        href="https://x.com/mizorewww?s=21"
         target="_blank"
-        rel="noopener noreferrer">雨夹雪</a
+        rel="noopener noreferrer"
+        aria-label="雨夹雪的 X 主页">雨夹雪</a
       > 老师给的页面灵感
     </p>
   </div>
@@ -409,6 +410,9 @@ const formatDate = (date: Date) =>
   }
 
   .beta-credit a {
+    display: inline-block;
+    padding: 8px 4px;
+    margin: -8px -4px;
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
