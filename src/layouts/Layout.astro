@@ -35,8 +35,8 @@ const rssHref = getAssetPath("rss.xml");
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href={getAssetPath("favicon.svg")} />
-    <link rel="icon" href={getAssetPath("favicon.ico")} />
+    <link rel="icon" type="image/x-icon" sizes="32x32" href={getAssetPath("favicon.ico")} />
+    <link rel="icon" type="image/svg+xml" sizes="any" href={getAssetPath("favicon.svg")} />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
 
@@ -89,7 +89,7 @@ const rssHref = getAssetPath("rss.xml");
       Inline FOUC-prevention script: sets data-theme on <html> before
       the browser paints. Runs synchronously, no defer/async.
     -->
-    <script is:inline>
+    <script is:inline data-compact>
       (function () {
         const stored = localStorage.getItem("theme");
         const prefersDark = window.matchMedia(
@@ -113,6 +113,7 @@ const rssHref = getAssetPath("rss.xml");
     <slot />
     <script>
       import "@/scripts/theme";
+      import "@/scripts/uptime";
     </script>
     <CustomBodyEnd />
   </body>

@@ -1,3 +1,4 @@
+import { compact } from "./scripts/compact.mjs";
 import {
   defineConfig,
   envField,
@@ -26,6 +27,10 @@ export default defineConfig({
   site: config.site.url,
   base: "/blog",
   integrations: [
+    {
+      name: "compact-static-pages",
+      hooks: { "astro:build:done": ({ dir }) => compact(dir) },
+    },
     mdx(),
     sitemap({
       filter: page =>

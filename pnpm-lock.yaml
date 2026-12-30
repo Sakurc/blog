@@ -87,6 +87,12 @@ importers:
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
+      parse5:
+        specifier: 7.3.0
+        version: 7.3.0
+      vite:
+        specifier: 8.3.7
+        version: 8.3.7(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1)
 
 packages:
 

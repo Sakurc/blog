@@ -1,5 +1,10 @@
-@import "tailwindcss";
+/* 只扫描项目代码、内容和静态文件，跳过仓库根目录的文档。 */
+@import "tailwindcss" source("../");
 @import "./theme.css";
+@source "../../public";
+@source "../../astro-paper.config.ts";
+/* 这组原模板组件无任何导入。重新启用组件时删除下一行。 */
+@source not "../pages/posts/**/_components/**/*";
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 

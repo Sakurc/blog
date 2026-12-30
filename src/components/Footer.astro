@@ -26,13 +26,3 @@ const { noMarginTop = false, class: className, ...attrs } = Astro.props;
   .site-footer a:hover { color: var(--accent); }
   .site-footer p:last-child a { text-decoration: underline; }
 </style>
-
-<script>
-  function updateSiteDays() {
-    const start = new Date("2026-12-12T00:00:00+08:00").getTime();
-    const days = String(Math.max(1, Math.floor((Date.now() - start) / 86400000) + 1));
-    document.querySelectorAll(".site-days").forEach(el => { el.textContent = days; });
-  }
-  updateSiteDays();
-  document.addEventListener("astro:after-swap", updateSiteDays);
-</script>
