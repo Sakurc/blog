@@ -7,16 +7,12 @@ import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
 import config from "@/config";
 import IconSearch from "@/assets/icons/IconSearch.svg";
-import IconHash from "@/assets/icons/IconHash.svg";
-import IconRss from "@/assets/icons/IconRss.svg";
 import IconMoon from "@/assets/icons/IconMoon.svg";
 
 const locale = Astro.currentLocale ?? "en";
 const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
-const latestPost = sortedPosts[0];
 const homePath = getRelativeLocaleUrl(locale, "");
-const rssPath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`;
 const avatarPath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}avatar.webp`;
 
 const yearFormatter = new Intl.DateTimeFormat("en-US", {
@@ -55,15 +51,16 @@ const formatDate = (date: Date) =>
 
   <div class="beta-shell bg-background text-foreground">
     <header class="beta-header">
-      <a href={homePath} class="beta-brand" aria-label="桜非存首页">
+      <a href={homePath} class="beta-brand" aria-label="桜非存の博客首页">
         <span class="beta-avatar" aria-hidden="true">
           <img src={avatarPath} alt="" width="160" height="160" />
         </span>
-        <h1 class="beta-site-title">桜非存</h1>
+        <h1 class="beta-site-title">桜非存の博客</h1>
       </a>
 
       <nav class="beta-navigation text-muted-foreground" aria-label="主导航">
         <a href={getRelativeLocaleUrl(locale, "about")}>关于</a>
+        <a href={getRelativeLocaleUrl(locale, "search")} class="beta-search-link" aria-label="搜索" title="搜索"><IconSearch class="beta-icon-search" /></a>
         <button
           id="theme-btn"
           type="button"
@@ -76,7 +73,6 @@ const formatDate = (date: Date) =>
       </nav>
     </header>
 
-    <p class="beta-intro text-muted-foreground">进入混沌时代。偶尔写点东西。</p>
 
     <main
       id="main-content"
@@ -86,16 +82,6 @@ const formatDate = (date: Date) =>
       tabindex="-1"
       aria-label="文章列表"
     >
-      {
-        latestPost && (
-          <p
-            class="beta-excerpt text-muted-foreground"
-            aria-label={`最新文章《${latestPost.data.title}》摘录`}
-          >
-            {latestPost.data.description}
-          </p>
-        )
-      }
       {sortedPosts.length === 0 && (
         <p class="beta-empty text-muted-foreground">还没有文章。等想写的时候再写。</p>
       )}
@@ -130,31 +116,10 @@ const formatDate = (date: Date) =>
     </main>
 
     <footer class="beta-footer text-muted-foreground">
-      <nav class="beta-footer-links" aria-label="站内链接">
-        <a href={getRelativeLocaleUrl(locale, "search")}><IconSearch class="beta-icon" />搜索</a>
-        <span aria-hidden="true">/</span>
-        <a href={getRelativeLocaleUrl(locale, "tags")}><IconHash class="beta-icon" />标签</a>
-        <span aria-hidden="true">/</span>
-        <a href={rssPath}><IconRss class="beta-icon" />RSS</a>
-      </nav>
-
-      <nav class="beta-footer-links" aria-label="社交与联系">
-        <a href="https://github.com/Sakurc">GitHub</a>
-        <span aria-hidden="true">/</span>
-        <a href="https://x.com/shiseioko">X</a>
-        <span aria-hidden="true">/</span>
-        <a href="mailto:shiseioko@gmail.com">Email</a>
-      </nav>
+      <p><a href="https://icp.gov.moe/?keyword=20261230" target="_blank" rel="noopener noreferrer">萌ICP备20261230号</a></p>
+      <p>本站已上线 <span id="site-days">19</span> 天</p>
+      <p class="beta-credit">鸣谢：感谢 <a href="https://x.com/mizorewww?s=21" target="_blank" rel="noopener noreferrer" aria-label="雨夹雪的 X 主页">雨夹雪</a> 老师给的页面灵感</p>
     </footer>
-
-    <p class="beta-credit text-muted-foreground">
-      鸣谢：感谢 <a
-        href="https://x.com/mizorewww?s=21"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="雨夹雪的 X 主页">雨夹雪</a
-      > 老师给的页面灵感
-    </p>
   </div>
 </Layout>
 
@@ -275,6 +240,7 @@ const formatDate = (date: Date) =>
     flex-shrink: 0;
   }
 
+  .beta-search-link{display:inline-flex;align-items:center;min-height:44px}.beta-icon-search{width:18px;height:18px}
   .beta-icon-theme {
     width: 19px;
     height: 19px;
@@ -371,16 +337,8 @@ const formatDate = (date: Date) =>
     color: var(--foreground);
   }
 
-  .beta-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-top: 48px;
-    padding-bottom: 32px;
-    font-size: 13px;
-    line-height: 1.6;
-  }
+  .beta-footer { padding-top:48px; padding-bottom:32px; font-size:12px; line-height:1.9; text-align:center; }
+  .beta-footer p{margin:0}
 
   .beta-footer-links {
     display: flex;
@@ -401,13 +359,6 @@ const formatDate = (date: Date) =>
     opacity: 0.55;
   }
 
-  .beta-credit {
-    margin-top: -16px;
-    padding-bottom: 32px;
-    font-size: 12px;
-    line-height: 1.6;
-    text-align: center;
-  }
 
   .beta-credit a {
     text-decoration: underline;
@@ -511,6 +462,8 @@ const formatDate = (date: Date) =>
     const baseRoot = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     if (indexLayout?.layout) {
       sessionStorage.setItem("backUrl", indexLayout.homePath ?? baseRoot);
+    const el=document.getElementById("site-days");
+    if(el){const start=new Date("2026-12-12T00:00:00+08:00").getTime();el.textContent=String(Math.max(1,Math.floor((Date.now()-start)/86400000)+1));}
     }
   });
 </script>

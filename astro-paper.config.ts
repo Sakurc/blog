@@ -3,8 +3,8 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://sakurc.github.io/blog/",
-    title: "桜非存",
-    description: "进入混沌时代，偶尔写点东西。",
+    title: "桜非存の博客",
+    description: "桜非存の博客",
     author: "桜非存",
     profile: "https://sakurc.github.io/",
     ogImage: "default-og.jpg",
