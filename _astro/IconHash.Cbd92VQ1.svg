@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="mi_tag" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24">
+  <style>
+    .mi_tag .bar, .mi_tag .bar > g {
+      transform-origin: 12px 8px;
+    }
+    @keyframes mi_tag_weave {
+      0%, 100% { stroke-dashoffset: 0; transform: none }
+      23% { stroke-dashoffset: 12; transform: translateY(-1.1px) rotate(8deg) scale(.94,1.13) }
+      36% { stroke-dashoffset: 12.7; transform: translateY(-.42px) rotate(-4deg) scale(.91,1.18) }
+      55% { stroke-dashoffset: 0; transform: translateY(.46px) rotate(-2deg) scale(1.04,.88) }
+      69% { stroke-dashoffset: 0; transform: translateY(-.2px) rotate(1.4deg) scale(.94,1.09) }
+      84% { stroke-dashoffset: 0; transform: translateY(.09px) scale(1.015,.98) }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .mi_tag .bar, svg.mi_tag:hover .bar > g {
+        animation: mi_tag_weave calc(.8s - var(--mi_tag_delay)) cubic-bezier(.36,0,.25,1) var(--mi_tag_delay) both;
+      }
+    }
+  </style>
+  <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="17 22" style="isolation:isolate">
+    <g style="--mi_tag_delay:0s">
+      <g class="bar"><g><path d="M3.75 8H20.25"/></g></g>
+    </g>
+    <g transform="rotate(180 12 12)" style="--mi_tag_delay:.16s">
+      <g class="bar"><g><path d="M3.75 8H20.25"/></g></g>
+    </g>
+    <g transform="rotate(90 12 12)" style="--mi_tag_delay:.08s;mix-blend-mode:multiply">
+      <g class="bar"><g><path d="M3.75 8H20.25"/></g></g>
+    </g>
+    <g transform="rotate(270 12 12)" style="--mi_tag_delay:.24s;mix-blend-mode:multiply">
+      <g class="bar"><g><path d="M3.75 8H20.25"/></g></g>
+    </g>
+  </g>
+</svg>

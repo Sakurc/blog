@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="mi_article" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24">
+  <style>
+    svg.mi_article .ma-paper { transform-origin: 12px 12px; --ma-motion: mi_article_paper }
+    svg.mi_article .ma-rim { transform-origin: 12px 21px; --ma-motion: mi_article_rim }
+    svg.mi_article .ma-top { transform-origin: 6.8px 7.3px; --ma-motion: mi_article_top }
+    svg.mi_article .ma-middle { transform-origin: 6.8px 11.45px; --ma-motion: mi_article_middle }
+    svg.mi_article .ma-bottom { transform-origin: 6.8px 15.6px; --ma-motion: mi_article_bottom }
+
+    @media (prefers-reduced-motion: no-preference) {
+      svg.mi_article .ma-load, svg.mi_article:hover .ma-hover {
+        animation: var(--ma-motion) 800ms cubic-bezier(.35,0,.26,1) 1;
+      }
+    }
+
+    @keyframes mi_article_paper {
+      0%   { transform: translateY(.3px) rotate(-.8deg) scale(.94,.96) }
+      10%  { transform: translateY(.52px) rotate(-.9deg) scale(1.04,.88) }
+      24%  { transform: translateY(-.2px) rotate(.45deg) scale(.967,1.035) }
+      39%  { transform: translateY(.14px) rotate(-.3deg) scale(1.018,.98) }
+      58%  { transform: translateY(-.08px) rotate(.2deg) scale(.99,1.013) }
+      76%  { transform: translateY(.24px) rotate(.55deg) scale(1.026,.958) }
+      89%  { transform: translateY(-.09px) rotate(-.2deg) scale(.994,1.012) }
+      100% { transform: none }
+    }
+    @keyframes mi_article_rim {
+      0%, 100% { transform: none }
+      11% { transform: translateY(-.68px) }
+      23% { transform: translateY(.29px) }
+      35% { transform: translateY(-.33px) }
+      51% { transform: translateY(.16px) }
+      68% { transform: translateY(-.08px) }
+      80% { transform: translateY(-.57px) }
+      91% { transform: translateY(.19px) }
+    }
+    @keyframes mi_article_top {
+      0%, 6% { stroke-dashoffset: 10.4; stroke-width: 0; transform: scale(.94) }
+      11% { stroke-dashoffset: 9.8; stroke-width: 2.3; transform: scale(1) }
+      30% { stroke-dashoffset: 0; stroke-width: 2.2; transform: scale(1.08,.91) }
+      39% { transform: scale(.97,1.065) }
+      48%, 100% { stroke-dashoffset: 0; stroke-width: 2.2; transform: none }
+    }
+    @keyframes mi_article_middle {
+      0%, 29% { stroke-dashoffset: 10.4; stroke-width: 0; transform: scale(.94) }
+      34% { stroke-dashoffset: 9.8; stroke-width: 2.3; transform: scale(1) }
+      53% { stroke-dashoffset: 0; stroke-width: 2.2; transform: scale(1.08,.91) }
+      62% { transform: scale(.97,1.065) }
+      71%, 100% { stroke-dashoffset: 0; stroke-width: 2.2; transform: none }
+    }
+    @keyframes mi_article_bottom {
+      0%, 53% { stroke-dashoffset: 6.7; stroke-width: 0; transform: scale(.94) }
+      58% { stroke-dashoffset: 6.2; stroke-width: 2.3; transform: scale(1) }
+      76% { stroke-dashoffset: 0; stroke-width: 2.2; transform: scale(1.13,.9) }
+      85% { transform: scale(.945,1.085) }
+      93% { transform: scale(1.023,.98) }
+      100% { stroke-dashoffset: 0; stroke-width: 2.2; transform: none }
+    }
+  </style>
+  <g class="ma-paper ma-load">
+    <g class="ma-paper ma-hover">
+      <g class="ma-rim ma-load">
+        <g class="ma-rim ma-hover">
+          <rect x="2" y="3.15" width="20" height="18.85" rx="3.6" fill="currentColor" fill-opacity="0.35"/>
+        </g>
+      </g>
+      <rect x="2" y="2" width="20" height="18.85" rx="3.6" fill="currentColor"/>
+      <g fill="none" stroke="var(--background, #fff)" stroke-width="2.2" stroke-linecap="round">
+        <g class="ma-top ma-load">
+          <g class="ma-top ma-hover">
+            <path d="M6.8 7.3H17.2" stroke-dasharray="10.4 14"/>
+          </g>
+        </g>
+        <g class="ma-middle ma-load">
+          <g class="ma-middle ma-hover">
+            <path d="M6.8 11.45H17.2" stroke-dasharray="10.4 14"/>
+          </g>
+        </g>
+        <g class="ma-bottom ma-load">
+          <g class="ma-bottom ma-hover">
+            <path d="M6.8 15.6H13.5" stroke-dasharray="6.7 14"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

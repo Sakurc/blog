@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" class="moon" role="img" aria-label="Sleeping moon and sparkle">
+  <style>
+    .moon .crescent { transform-origin: 12px 12px }
+    .moon .lids { transform-origin: 7.25px 13.5px }
+    .moon .spark { transform-origin: 16.5px 6.5px }
+    @keyframes moon-rock {
+      0%, 100% { transform: none }
+      18% { transform: translateY(.65px) rotate(6deg) scale(1.05,.92) }
+      48% { transform: translateY(-.55px) rotate(-14deg) scale(.98,1.03) }
+      77% { transform: translateY(.18px) rotate(3deg) scale(1.01,.98) }
+    }
+    @keyframes moon-doze {
+      0%, 12%, 100% { transform: none }
+      31% { transform: translateY(.55px) scaleY(.8) }
+      62% { transform: translateY(-.2px) scaleY(1.06) }
+    }
+    @keyframes moon-glint {
+      0%, 22%, 100% { transform: none }
+      42% { transform: rotate(-20deg) scale(.46) }
+      68% { transform: rotate(12deg) scale(1.21) }
+      85% { transform: rotate(-4deg) scale(.92) }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .moon .crescent { --motion: moon-rock }
+      .moon .lids { --motion: moon-doze }
+      .moon .spark { --motion: moon-glint }
+      .moon .load, svg.moon:hover .replay {
+        animation: var(--motion) 0.8s ease-in-out;
+      }
+    }
+  </style>
+  <g class="crescent replay">
+    <g class="crescent load">
+      <path fill="currentColor" d="M10.75 2.15C11.93 1.98 12.64 3.33 11.85 4.27
+        A5.85 5.85 0 0 0 19.57 12.88C20.82 12.14 22.22 13.3 21.8 14.74
+        C20.59 19 16.58 22 12 22A10 10 0 0 1 10.75 2.15Z"/>
+      <g class="lids replay">
+        <g class="lids load" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+          <path d="M4.5 12.25C4.93 13.1 6.27 13.1 6.7 12.25"/>
+          <path d="M7.8 14.6C8.23 15.45 9.57 15.45 10 14.6"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g class="spark replay">
+    <path class="spark load" fill="#d8a7b1" d="M15.75 3.55
+      C15.95 2.75 17.05 2.75 17.25 3.55C17.65 5.1 17.9 5.35 19.45 5.75
+      C20.25 5.95 20.25 7.05 19.45 7.25C17.9 7.65 17.65 7.9 17.25 9.45
+      C17.05 10.25 15.95 10.25 15.75 9.45C15.35 7.9 15.1 7.65 13.55 7.25
+      C12.75 7.05 12.75 5.95 13.55 5.75C15.1 5.35 15.35 5.1 15.75 3.55Z"/>
+  </g>
+</svg>
