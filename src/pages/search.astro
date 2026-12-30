@@ -2,11 +2,9 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
-import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
+import IconSearch from "@/assets/icons/IconSearch.svg";
 import { getAssetPath } from "@/utils/withBase";
-import { useTranslations } from "@/i18n";
 import config from "@/config";
 
 const locale = Astro.currentLocale ?? config.site.lang;
@@ -17,27 +15,38 @@ if (config.features.search !== "pagefind" && notFoundUrl) {
 }
 
 const indexPath = getAssetPath("search-index.json");
-const t = useTranslations(locale);
 ---
 
-<Layout title={`${t.pages.searchTitle} | ${config.site.title}`}>
+<Layout title={`搜索 | ${config.site.title}`}>
   <Header />
 
-  <Breadcrumb />
+  <main id="main-content" class="app-layout search-main">
+    <h1 class="search-title">搜索</h1>
 
-  <Main pageTitle={t.pages.searchTitle} pageDesc={t.pages.searchDesc}>
     <div id="site-search" data-index-path={indexPath}>
-      <input
-        id="site-search-input"
-        type="search"
-        placeholder="搜索文章…"
-        aria-label="搜索文章"
-        autocomplete="off"
-      />
+      <div class="search-field">
+        <IconSearch class="search-field-icon" aria-hidden="true" />
+        <input
+          id="site-search-input"
+          type="search"
+          placeholder="搜索文章…"
+          aria-label="搜索文章"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button
+          id="site-search-clear"
+          type="button"
+          aria-label="清空搜索"
+          hidden
+        >
+          ×
+        </button>
+      </div>
       <p id="site-search-status" aria-live="polite"></p>
       <ul id="site-search-results"></ul>
     </div>
-  </Main>
+  </main>
 
   <Footer />
 </Layout>
@@ -46,6 +55,7 @@ const t = useTranslations(locale);
   type Entry = {
     title: string;
     description: string;
+    date: string;
     url: string;
     text: string;
   };
@@ -55,11 +65,15 @@ const t = useTranslations(locale);
     const input = document.querySelector<HTMLInputElement>(
       "#site-search-input"
     );
+    const clear = document.querySelector<HTMLButtonElement>(
+      "#site-search-clear"
+    );
     const status = document.querySelector<HTMLElement>("#site-search-status");
     const list = document.querySelector<HTMLUListElement>(
       "#site-search-results"
     );
-    if (!root || !input || !status || !list || root.dataset.ready) return;
+    if (!root || !input || !clear || !status || !list || root.dataset.ready)
+      return;
     root.dataset.ready = "1";
 
     let entries: Entry[] | null = null;
@@ -73,6 +87,7 @@ const t = useTranslations(locale);
     }
 
     function snippet(entry: Entry, term: string): string {
+      if (!term) return entry.description;
       const haystack = `${entry.title} ${entry.description} ${entry.text}`;
       const at = haystack.toLowerCase().indexOf(term.toLowerCase());
       if (at < 0) return entry.description;
@@ -81,14 +96,40 @@ const t = useTranslations(locale);
       return `${start > 0 ? "…" : ""}${haystack.slice(start, end)}${end < haystack.length ? "…" : ""}`;
     }
 
+    function render(hits: Entry[], term: string) {
+      list!.replaceChildren();
+      for (const hit of hits) {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = hit.url;
+        a.className = "search-result";
+        const date = document.createElement("span");
+        date.className = "search-result-date";
+        date.textContent = hit.date ?? "";
+        const body = document.createElement("span");
+        body.className = "search-result-body";
+        const title = document.createElement("span");
+        title.className = "search-result-title";
+        title.textContent = hit.title;
+        const p = document.createElement("span");
+        p.className = "search-result-snippet";
+        p.textContent = snippet(hit, term);
+        body.append(title, p);
+        a.append(date, body);
+        li.append(a);
+        list!.append(li);
+      }
+    }
+
     async function run(query: string) {
       const terms = query.trim().split(/\s+/).filter(Boolean);
-      list!.replaceChildren();
+      clear!.hidden = query.length === 0;
+      const all = await load();
       if (terms.length === 0) {
-        status!.textContent = "";
+        status!.textContent = `全部文章 · ${all.length} 篇`;
+        render(all, "");
         return;
       }
-      const all = await load();
       // Every term must appear verbatim (substring), so a Chinese phrase
       // only matches posts that actually contain that phrase.
       const hits = all.filter(entry => {
@@ -97,33 +138,36 @@ const t = useTranslations(locale);
         return terms.every(term => haystack.includes(term.toLowerCase()));
       });
       status!.textContent =
-        hits.length > 0 ? `找到 ${hits.length} 篇` : "没有找到相关文章";
-      for (const hit of hits) {
-        const li = document.createElement("li");
-        const a = document.createElement("a");
-        a.href = hit.url;
-        a.textContent = hit.title;
-        const p = document.createElement("p");
-        p.textContent = snippet(hit, terms[0]);
-        li.append(a, p);
-        list!.append(li);
-      }
+        hits.length > 0
+          ? `找到 ${hits.length} 篇`
+          : "没有找到，换个词试试。";
+      render(hits, terms[0]);
     }
 
     const params = new URLSearchParams(window.location.search);
     const initial = params.get("q") ?? "";
-    if (initial) {
-      input.value = initial;
-      void run(initial);
-    }
+    if (initial) input.value = initial;
+    void run(initial);
+
     input.addEventListener("input", () => {
       const q = input.value.trim();
       const url = q
         ? `?q=${encodeURIComponent(q)}`
         : window.location.pathname;
       history.replaceState(history.state, "", url);
-      void run(q);
+      void run(input.value);
     });
+
+    clear.addEventListener("click", () => {
+      input.value = "";
+      history.replaceState(history.state, "", window.location.pathname);
+      void run("");
+      input.focus();
+    });
+
+    // Came here to search: put the cursor in the box. On touch devices
+    // this also raises the keyboard, which is the point of the page.
+    input.focus({ preventScroll: true });
   }
 
   document.addEventListener("astro:after-swap", initSearch);
@@ -131,46 +175,185 @@ const t = useTranslations(locale);
 </script>
 
 <style is:global>
-  #site-search-input {
-    width: 100%;
-    font: inherit;
-    font-weight: 400;
-    color: var(--foreground);
-    background: var(--background);
-    border: 1px solid var(--border);
-    border-radius: 0.375rem;
-    padding: 0.5rem 0.75rem;
+  .search-main {
+    flex: 1;
+    padding-top: 40px;
+    padding-bottom: 16px;
+    font-family:
+      Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", "SimSun",
+      serif;
   }
 
-  #site-search-input:focus-visible {
-    outline: 1px solid var(--accent);
+  .search-title {
+    margin: 0 0 24px;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+  }
+
+  .search-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-field-icon {
+    position: absolute;
+    left: 16px;
+    width: 18px;
+    height: 18px;
+    color: var(--muted-foreground);
+    pointer-events: none;
+  }
+
+  #site-search-input {
+    width: 100%;
+    height: 52px;
+    padding: 0 44px 0 46px;
+    font: inherit;
+    /* 16px keeps iOS Safari from zooming in on focus. */
+    font-size: 16px;
+    color: var(--foreground);
+    background: color-mix(in srgb, var(--muted) 45%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    appearance: none;
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease;
+  }
+
+  #site-search-input::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  #site-search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: transparent;
+  }
+
+  #site-search-input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  #site-search-clear {
+    position: absolute;
+    right: 6px;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    place-items: center;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--muted-foreground);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  #site-search-clear:hover {
+    color: var(--accent);
+  }
+
+  #site-search-clear[hidden] {
+    display: none;
   }
 
   #site-search-status {
+    margin: 22px 0 6px;
+    font-size: 13px;
     color: var(--muted-foreground);
-    font-size: 0.875rem;
-    margin: 0.75rem 0 0;
   }
 
   #site-search-results {
-    list-style: none;
     margin: 0;
     padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
   }
 
-  #site-search-results li {
-    padding: 1rem 0;
+  #site-search-results:empty {
+    border-top: 0;
+  }
+
+  .search-result {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    column-gap: 22px;
+    align-items: baseline;
+    padding: 16px 0;
     border-bottom: 1px solid var(--border);
+    text-decoration: none;
   }
 
-  #site-search-results a {
-    color: var(--accent);
-    text-decoration-style: dashed;
-    text-underline-offset: 4px;
-  }
-
-  #site-search-results p {
+  .search-result-date {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
     color: var(--muted-foreground);
-    margin: 0.25rem 0 0;
+    white-space: nowrap;
+    transition: color 180ms ease;
+  }
+
+  .search-result-title {
+    display: block;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--foreground);
+    transition: color 180ms ease;
+  }
+
+  .search-result:hover .search-result-title,
+  .search-result:focus-visible .search-result-title {
+    color: var(--accent);
+  }
+
+  .search-result:hover .search-result-date {
+    color: var(--foreground);
+  }
+
+  .search-result-snippet {
+    display: -webkit-box;
+    margin-top: 4px;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted-foreground);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  @media (max-width: 639px) {
+    .search-main {
+      padding-top: 32px;
+    }
+
+    .search-title {
+      margin-bottom: 20px;
+      font-size: 20px;
+    }
+
+    .search-result {
+      grid-template-columns: 3.25rem minmax(0, 1fr);
+      column-gap: 14px;
+      padding: 14px 0;
+    }
+
+    .search-result-title {
+      font-size: 17px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #site-search-input,
+    .search-result-date,
+    .search-result-title {
+      transition: none;
+    }
   }
 </style>

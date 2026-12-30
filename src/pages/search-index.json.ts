@@ -2,6 +2,13 @@ import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { getPostUrl } from "@/utils/getPostPaths";
+import config from "@/config";
+
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: config.site.timezone,
+  month: "2-digit",
+  day: "2-digit",
+});
 
 // Plain substring index: Pagefind tokenises Chinese into single characters,
 // so a query like 人工智能 matched any post containing 人 or 工. Searching
@@ -11,6 +18,7 @@ export const GET: APIRoute = async () => {
   const index = posts.map(post => ({
     title: post.data.title,
     description: post.data.description,
+    date: dateFormatter.format(post.data.pubDatetime).replace("/", "."),
     url: getPostUrl(post.id, post.filePath),
     text: (post.body ?? "")
       .replace(/<!--[\s\S]*?-->/g, " ")
