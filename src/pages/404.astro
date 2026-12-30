@@ -4,6 +4,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import config from "@/config";
 
 const locale = Astro.currentLocale ?? "en";
+const avatarPath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}avatar.webp`;
 ---
 
 <Layout
@@ -11,7 +12,9 @@ const locale = Astro.currentLocale ?? "en";
   description="这里什么也没有。也许曾经有过。"
 >
   <main id="main-content" class="not-found" tabindex="-1">
-    <span class="not-found-mark" aria-hidden="true">桜</span>
+    <span class="not-found-mark" aria-hidden="true">
+      <img src={avatarPath} alt="" width="160" height="160" />
+    </span>
     <h1>404</h1>
     <p>这里什么也没有。也许曾经有过。</p>
     <a href={getRelativeLocaleUrl(locale, "")}>回到首页</a>
@@ -35,7 +38,20 @@ const locale = Astro.currentLocale ?? "en";
     font-family: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", serif;
   }
 
-  .not-found-mark { margin-bottom: 24px; color: var(--accent); font-size: 38px; opacity: 0.6; }
+  .not-found-mark {
+    display: block;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .not-found-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   .not-found h1 { margin: 0; color: var(--muted-foreground); font-size: 14px; font-weight: 400; letter-spacing: 0.12em; }
   .not-found p { margin: 16px 0 0; font-size: 18px; line-height: 1.9; }
   .not-found a {
