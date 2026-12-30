@@ -1,1 +1,51 @@
-<svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-search"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="search" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" role="img" aria-label="Search">
+  <style>
+    .search .scan, .search .shine { transform-origin: 10px 10px }
+    .search .spark { transform-origin: 11.75px 11.5px }
+    @media (prefers-reduced-motion: no-preference) {
+      .search .play.scan, svg.search:hover .replay.scan {
+        animation: search-scan .8s ease-in-out;
+      }
+      .search .play.shine, svg.search:hover .replay.shine {
+        animation: search-shine .8s ease-in-out;
+      }
+      .search .play.spark, svg.search:hover .replay.spark {
+        animation: search-spark .8s ease-in-out;
+      }
+    }
+    @keyframes search-scan {
+      0%, 100% { transform: none }
+      15% { transform: translate(-1px, .8px) rotate(-6deg) scale(1.04, .88) }
+      40% { transform: translate(2.6px, -.5px) rotate(13deg) scale(.9, .93) }
+      64% { transform: translate(.2px, .35px) scale(1.09) }
+      82% { transform: translate(-.25px, 0) scale(.97) }
+    }
+    @keyframes search-shine {
+      0%, 12%, 100% { transform: none }
+      30% { transform: rotate(20deg) }
+      52% { transform: rotate(-35deg) }
+      78% { transform: rotate(7deg) }
+    }
+    @keyframes search-spark {
+      0%, 47% { transform: scale(0) rotate(-45deg) }
+      66% { transform: scale(1.2) rotate(5deg) }
+      76% { transform: scale(.92) rotate(12deg) }
+      96%, 100% { transform: scale(0) rotate(45deg) }
+    }
+  </style>
+  <g class="replay scan">
+    <g class="play scan">
+      <path d="M15 15 20 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="10" cy="10" r="8" fill="currentColor"/>
+      <circle cx="10" cy="10" r="5.15" fill="currentColor" fill-opacity="0.35"/>
+      <g class="replay shine">
+        <path class="play shine" d="M7.05 9.8A3 3 0 0 1 9.7 7.05" fill="none" stroke="var(--background, #fff)" stroke-width="1.45" stroke-linecap="round"/>
+      </g>
+      <defs>
+        <path id="search-glint" fill="var(--background, #fff)" d="M11.75 9.5Q12.05 11.2 13.75 11.5Q12.05 11.8 11.75 13.5Q11.45 11.8 9.75 11.5Q11.45 11.2 11.75 9.5Z"/>
+      </defs>
+      <use class="play spark" transform="scale(0)" href="#search-glint"/>
+      <use class="replay spark" transform="scale(0)" href="#search-glint"/>
+    </g>
+  </g>
+</svg>

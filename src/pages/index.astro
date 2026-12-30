@@ -6,6 +6,10 @@ import { getSortedPosts } from "@/utils/getSortedPosts";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
 import config from "@/config";
+import IconSearch from "@/assets/icons/IconSearch.svg";
+import IconHash from "@/assets/icons/IconHash.svg";
+import IconRss from "@/assets/icons/IconRss.svg";
+import IconMoon from "@/assets/icons/IconMoon.svg";
 
 const locale = Astro.currentLocale ?? "en";
 const posts = await getCollection("posts");
@@ -67,7 +71,7 @@ const formatDate = (date: Date) =>
           aria-label="切换深浅主题"
           title="切换深浅主题"
         >
-          <span class="beta-theme-mark" aria-hidden="true"></span>
+          <IconMoon class="beta-icon beta-icon-theme" />
         </button>
       </nav>
     </header>
@@ -127,11 +131,11 @@ const formatDate = (date: Date) =>
 
     <footer class="beta-footer text-muted-foreground">
       <nav class="beta-footer-links" aria-label="站内链接">
-        <a href={getRelativeLocaleUrl(locale, "search")}>搜索</a>
+        <a href={getRelativeLocaleUrl(locale, "search")}><IconSearch class="beta-icon" />搜索</a>
         <span aria-hidden="true">/</span>
-        <a href={getRelativeLocaleUrl(locale, "tags")}>标签</a>
+        <a href={getRelativeLocaleUrl(locale, "tags")}><IconHash class="beta-icon" />标签</a>
         <span aria-hidden="true">/</span>
-        <a href={rssPath}>RSS</a>
+        <a href={rssPath}><IconRss class="beta-icon" />RSS</a>
       </nav>
 
       <nav class="beta-footer-links" aria-label="社交与联系">
@@ -142,6 +146,14 @@ const formatDate = (date: Date) =>
         <a href="mailto:shiseioko@gmail.com">Email</a>
       </nav>
     </footer>
+
+    <p class="beta-credit text-muted-foreground">
+      鸣谢：感谢 <a
+        href="https://x.com/mizorewww"
+        target="_blank"
+        rel="noopener noreferrer">雨夹雪</a
+      > 老师给的页面灵感
+    </p>
   </div>
 </Layout>
 
@@ -256,19 +268,15 @@ const formatDate = (date: Date) =>
     cursor: pointer;
   }
 
-  .beta-theme-mark {
-    display: block;
-    box-sizing: border-box;
+  .beta-icon {
     width: 15px;
     height: 15px;
-    border: 1px solid var(--foreground);
-    border-radius: 50%;
-    background: linear-gradient(
-      90deg,
-      var(--foreground) 50%,
-      var(--background) 50%
-    );
-    transform: rotate(-35deg);
+    flex-shrink: 0;
+  }
+
+  .beta-icon-theme {
+    width: 19px;
+    height: 19px;
   }
 
   .beta-main {
@@ -383,12 +391,26 @@ const formatDate = (date: Date) =>
   .beta-footer-links a {
     display: inline-flex;
     align-items: center;
+    gap: 5px;
     min-height: 32px;
   }
 
   .beta-footer-links span {
     color: var(--muted-foreground);
     opacity: 0.55;
+  }
+
+  .beta-credit {
+    margin-top: -16px;
+    padding-bottom: 32px;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .beta-credit a {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
   @media (max-width: 639px) {

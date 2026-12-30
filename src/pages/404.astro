@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import config from "@/config";
+import IconHome from "@/assets/icons/IconHome.svg";
 
 const locale = Astro.currentLocale ?? "en";
 const avatarPath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}avatar.webp`;
@@ -17,7 +18,7 @@ const avatarPath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}avatar.webp`
     </span>
     <h1>404</h1>
     <p>这里什么也没有。也许曾经有过。</p>
-    <a href={getRelativeLocaleUrl(locale, "")}>回到首页</a>
+    <a class="not-found-home" href={getRelativeLocaleUrl(locale, "")}><IconHome class="not-found-icon" />回到首页</a>
   </main>
 </Layout>
 
@@ -63,4 +64,13 @@ const avatarPath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}avatar.webp`
   }
   .not-found a:hover { color: var(--accent); }
   .not-found a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .not-found-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .not-found-icon {
+    width: 17px;
+    height: 17px;
+  }
 </style>

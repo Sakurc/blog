@@ -1,1 +1,44 @@
-<svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-menu-deep"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 6h16" /><path d="M7 12h13" /><path d="M10 18h10" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="jelly-menu" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" role="img" aria-label="Menu">
+  <style>
+    .jelly-menu .top { --move: menu-top; transform-origin: 4px 6px }
+    .jelly-menu .middle { --move: menu-middle; transform-origin: 4px 12px }
+    .jelly-menu .bottom { --move: menu-bottom; transform-origin: 4px 18px }
+    @media (prefers-reduced-motion: no-preference) {
+      .jelly-menu .load, svg.jelly-menu:hover .replay {
+        animation: var(--move) .8s cubic-bezier(.39,0,.22,1) 1;
+      }
+    }
+    @keyframes menu-top {
+      0%, 76%, 100% { transform: scale(1) }
+      19% { transform: scale(.33,1.16) }
+      43% { transform: scale(1.08,.86) }
+      58% { transform: scale(.96,1.05) }
+    }
+    @keyframes menu-middle {
+      0%, 10%, 87%, 100% { transform: scale(1) }
+      29% { transform: scale(.33,1.16) }
+      53% { transform: scale(1.08,.86) }
+      68% { transform: scale(.96,1.05) }
+    }
+    @keyframes menu-bottom {
+      0%, 20%, 100% { transform: scale(1) }
+      39% { transform: scale(.33,1.16) }
+      63% { transform: scale(1.08,.86) }
+      78% { transform: scale(.96,1.05) }
+    }
+  </style>
+  <g fill="currentColor">
+    <g class="load top"><g class="replay top">
+      <rect x="2.5" y="4.5" width="19" height="3.5" rx="1.75" fill="currentColor" fill-opacity="0.35"/>
+      <rect x="2.5" y="4" width="19" height="3.5" rx="1.75"/>
+    </g></g>
+    <g class="load middle"><g class="replay middle">
+      <rect x="2.5" y="10.5" width="19" height="3.5" rx="1.75" fill="currentColor" fill-opacity="0.35"/>
+      <rect x="2.5" y="10" width="19" height="3.5" rx="1.75"/>
+    </g></g>
+    <g class="load bottom"><g class="replay bottom">
+      <rect x="2.5" y="16.5" width="19" height="3.5" rx="1.75" fill="currentColor" fill-opacity="0.35"/>
+      <rect x="2.5" y="16" width="19" height="3.5" rx="1.75"/>
+    </g></g>
+  </g>
+</svg>

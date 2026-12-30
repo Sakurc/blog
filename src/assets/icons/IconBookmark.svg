@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" class="mi_bookmark_border">
+  <style>
+    @keyframes mi_bookmark_border_trace {
+      0% { stroke-dashoffset: 93 }
+      63%,100% { stroke-dashoffset: 0 }
+    }
+    @keyframes mi_bookmark_border_spring {
+      0% { transform: scale(.86,.77) }
+      30% { transform: skewX(-2deg) scale(.97,1.022) }
+      43% { transform: skewX(2deg) scale(1.05,.89) }
+      55% { transform: skewX(-1deg) scale(.97,1.023) }
+      68% { transform: scale(1.045,.934) }
+      81% { transform: scale(.986,1.022) }
+      92% { transform: scale(1.006,.991) }
+      100% { transform: none }
+    }
+    @keyframes mi_bookmark_border_gleam {
+      0%,56% { opacity: 0; transform: translate(-.6px,.9px) scale(.2) }
+      72% { opacity: 1; transform: translate(.23px,-.18px) scale(1.28) }
+      86% { opacity: 1; transform: scale(.89) }
+      100% { opacity: 1; transform: none }
+    }
+    .mi_bookmark_border .ribbon { transform-origin: 12px 3px }
+    .mi_bookmark_border .glint { transform-origin: 5.8px 3.85px }
+    @media (prefers-reduced-motion: no-preference) {
+      .mi_bookmark_border .ribbon.start, svg.mi_bookmark_border:hover .ribbon.replay {
+        animation: mi_bookmark_border_spring .8s ease-in-out, mi_bookmark_border_trace .8s cubic-bezier(.35,0,.55,1)
+      }
+      .mi_bookmark_border .glint.start, svg.mi_bookmark_border:hover .glint.replay {
+        animation: mi_bookmark_border_gleam .8s ease-in-out
+      }
+    }
+  </style>
+  <rect width="24" height="24" fill="transparent"/>
+  <g class="ribbon start" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="ribbon replay">
+      <path stroke="currentColor" stroke-width="2.65" pathLength="100" stroke-dasharray="102 104"
+        d="M8.9 3 H15.1 C18.3 3 19.35 3.93 19.35 7.15 V18.75
+           C19.35 21.07 18.31 21.65 16.55 20.45 L13.22 18.18
+           Q12 17.35 10.78 18.18 L7.45 20.45
+           C5.69 21.65 4.65 21.07 4.65 18.75 V7.15
+           C4.65 3.93 5.7 3 8.9 3 Z"/>
+      <g class="glint start">
+        <g class="glint replay">
+          <path stroke="currentColor" stroke-opacity="0.35" stroke-width="1.02" d="M4.99 4.95 Q5.42 3.55 6.99 3.18"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
