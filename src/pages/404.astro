@@ -3,6 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import config from "@/config";
 import IconHome from "@/assets/icons/IconHome.svg";
+import Footer from "@/components/Footer.astro";
 
 const locale = Astro.currentLocale ?? "en";
 const avatarPath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}avatar.webp`;
@@ -20,6 +21,7 @@ const avatarPath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}avatar.webp`
     <p>这里什么也没有。也许曾经有过。</p>
     <a class="not-found-home" href={getRelativeLocaleUrl(locale, "")}><IconHome class="not-found-icon" />回到首页</a>
   </main>
+  <Footer />
 </Layout>
 
 <style>
