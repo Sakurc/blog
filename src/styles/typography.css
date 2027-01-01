@@ -9,7 +9,7 @@
     /* 中文长文：行高随行宽放宽，段距小于行高形成亲密性分组 */
     font-size: 1.0625rem;
     line-height: 1.85;
-    /* 方案 B（用户 2027-01-02 选定）：正文霞鹜文楷，标题思源宋体 */
+    /* 全站统一霞鹜文楷（用户 2027-01-02：保持字体统一性）；仅代码保留等宽 */
     font-family:
       "LXGW WenKai GB", "Kaiti SC", "STKaiti", "Noto Serif SC", serif;
 
@@ -27,8 +27,7 @@
       margin-top: 1.8em;
       margin-bottom: 0.5em;
       line-height: 1.35;
-      font-family:
-        "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+      font-family: "LXGW WenKai GB", "Kaiti SC", "STKaiti", "Hiragino Mincho ProN", "YuMincho", serif;
       font-weight: 700;
     }
     > :first-child {

@@ -7,7 +7,7 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-app: "LXGW WenKai GB", "Kaiti SC", "STKaiti", "Hiragino Mincho ProN", "YuMincho", serif;
 }
 
 /* Light theme values */
