@@ -46,6 +46,8 @@ const rssHref = getAssetPath("rss.xml");
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
     <link rel="sitemap" href={getAssetPath("sitemap-index.xml")} />
+    <!-- 霞鹜文楷子集 @font-face（外链缓存，避免每页内联 unicode-range） -->
+    <link rel="stylesheet" href={getAssetPath("fonts/lxgw-wenkai-gb/wenkai.css")} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

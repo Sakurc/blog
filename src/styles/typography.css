@@ -7,6 +7,9 @@
     /* 中文长文：行高随行宽放宽，段距小于行高形成亲密性分组 */
     font-size: 1.0625rem;
     line-height: 1.85;
+    /* 方案 B（用户 2027-01-02 选定）：正文霞鹜文楷，标题思源宋体 */
+    font-family:
+      "LXGW WenKai GB", "Kaiti SC", "STKaiti", "Noto Serif SC", serif;
 
     p {
       margin-block: 0.9em;
@@ -22,6 +25,9 @@
       margin-top: 1.8em;
       margin-bottom: 0.5em;
       line-height: 1.35;
+      font-family:
+        "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+      font-weight: 700;
     }
     > :first-child {
       margin-top: 0;
@@ -107,6 +113,7 @@
       @apply bg-muted/75 text-foreground rounded p-1 wrap-break-word before:content-none after:content-none;
       /* 等宽字体视觉偏大，缩小一档与正文协调 */
       font-size: 0.875em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     .astro-code code {
