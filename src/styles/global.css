@@ -26,7 +26,27 @@
 }
 
 @utility max-w-app {
-  @apply max-w-3xl;
+  /* 中文正文约 40 字/行（cuvii《字体排版》：40ic），含左右内边距 */
+  @apply max-w-[42rem];
+}
+
+@layer base {
+  body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* 汉字与英文/数字间自动留隙，不用手动空格 */
+    text-autospace: normal;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
 }
 
 @utility app-layout {

@@ -4,17 +4,27 @@
   /* ===== Override default Tailwind Typography styles ===== */
   .app-prose {
     @apply prose;
+    /* 中文长文：行高随行宽放宽，段距小于行高形成亲密性分组 */
+    font-size: 1.0625rem;
+    line-height: 1.85;
+
+    p {
+      margin-block: 0.9em;
+    }
 
     h1,
     h2,
     h3,
     h4,
     th {
-      @apply text-foreground mb-3;
+      @apply text-foreground;
+      /* 内紧外松：标题上方留白大、下方小，一眼看出归属 */
+      margin-top: 1.8em;
+      margin-bottom: 0.5em;
+      line-height: 1.35;
     }
-
-    h3 {
-      @apply italic;
+    > :first-child {
+      margin-top: 0;
     }
 
     p,
@@ -95,6 +105,8 @@
 
     code {
       @apply bg-muted/75 text-foreground rounded p-1 wrap-break-word before:content-none after:content-none;
+      /* 等宽字体视觉偏大，缩小一档与正文协调 */
+      font-size: 0.875em;
     }
 
     .astro-code code {
