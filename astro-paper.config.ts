@@ -7,7 +7,7 @@ export default defineAstroPaperConfig({
     description: "桜非存の博客",
     author: "桜非存",
     profile: "https://sakurc.github.io/",
-    ogImage: "og-cover.jpg",
+    ogImage: "og-collage.jpg",
     lang: "zh-CN",
     timezone: "Asia/Bangkok",
     dir: "ltr",
