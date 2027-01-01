@@ -4,6 +4,8 @@
   /* ===== Override default Tailwind Typography styles ===== */
   .app-prose {
     @apply prose;
+    /* 栏宽只受外层 max-w-app（42rem）一层约束，去掉 prose 默认 65ch 二次收窄 */
+    max-width: none;
     /* 中文长文：行高随行宽放宽，段距小于行高形成亲密性分组 */
     font-size: 1.0625rem;
     line-height: 1.85;
