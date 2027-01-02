@@ -37,7 +37,7 @@ const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
 ---
 
-<Layout title={`${t.pages.tagTitle}: ${tagName} | ${config.site.title}`}>
+<Layout title={`${t.pages.tagTitle}: ${tagName} | ${config.site.title}`} description={`标签「${tagName}」下的文章。`}>
   <Header />
 
   <Breadcrumb />

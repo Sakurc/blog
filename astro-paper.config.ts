@@ -4,12 +4,12 @@ export default defineAstroPaperConfig({
   site: {
     url: "https://sakurc.github.io/blog/",
     title: "桜非存の博客",
-    description: "桜非存の博客",
+    description: "桜非存的随记。想到什么写什么，更新看缘分。",
     author: "桜非存",
-    profile: "https://sakurc.github.io/",
+    profile: "https://sakurc.github.io/blog/about/",
     ogImage: "og-collage-v2.jpg",
     lang: "zh-CN",
-    timezone: "Asia/Bangkok",
+    timezone: "Asia/Taipei",
     dir: "ltr",
   },
   posts: {

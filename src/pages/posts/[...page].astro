@@ -23,7 +23,7 @@ const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
 ---
 
-<Layout title={`${t.pages.postsTitle} | ${config.site.title}`}>
+<Layout title={`${t.pages.postsTitle} | ${config.site.title}`} description="桜非存写过的文章，按时间排列。">
   <Header />
 
   <Breadcrumb />
