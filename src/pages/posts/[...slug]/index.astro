@@ -183,7 +183,7 @@ const ogImage = ogImageUrl
   .reading-page {
     box-sizing: border-box;
     width: 100%;
-    max-width: 748px;
+    max-width: 688px;
     margin-inline: auto;
     padding: 64px 24px;
     font-family: "LXGW WenKai GB", "Kaiti SC", "STKaiti", "Hiragino Mincho ProN", "YuMincho", serif;
@@ -194,24 +194,19 @@ const ogImage = ogImageUrl
   .reading-meta, .reading-lead, .reading-signoff { color: var(--muted-foreground); }
   .reading-meta { margin: 0 0 16px; line-height: 1.8; font-variant-numeric: tabular-nums; }
   .reading-title { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; font-family: "LXGW WenKai GB", "Kaiti SC", "STKaiti", "Hiragino Mincho ProN", "YuMincho", serif; }
-  .reading-lead { margin: 20px 0 0; font-size: 17px; line-height: 1.9; font-family: "LXGW WenKai GB", "Kaiti SC", "STKaiti", serif; }
+  .reading-lead { margin: 20px 0 0; font-size: 17px; line-height: 1.85; font-family: "LXGW WenKai GB", "Kaiti SC", "STKaiti", serif; }
   .reading-body { margin-top: 40px; }
 
+  /* 正文排版统一全站 .app-prose：17px / 1.85 / 内容宽640px（Sol ultra 2027-01-02，用户拍板） */
   .reading-article {
     width: 100%;
-    max-width: 700px;
-    font-size: 18px;
-    line-height: 1.9;
     overflow-wrap: anywhere;
   }
 
-  .reading-article :global(p) { margin-block: 1.4em; }
-  .reading-article :global(h2) { margin: 2.6em 0 0.9em; font-size: 1.45em; line-height: 1.5; }
-  .reading-article :global(h3) { margin: 2em 0 0.8em; font-size: 1.18em; font-style: normal; line-height: 1.6; }
-  .reading-article :global(ul), .reading-article :global(ol) { margin-block: 1.4em; }
-  .reading-article :global(blockquote) { margin: 32px 0; padding-inline-start: 20px; border-inline-start: 2px solid var(--accent); font-style: normal; opacity: 1; }
+  .reading-article :global(h3) { font-style: normal; }
+  .reading-article :global(blockquote) { padding-inline-start: 20px; border-inline-start: 2px solid var(--accent); font-style: normal; opacity: 1; }
   .reading-article :global(blockquote p) { color: var(--muted-foreground); }
-  .reading-article :global(pre) { margin-block: 32px; padding: 20px; border-radius: 6px; font-size: 14px; line-height: 1.75; overflow-x: auto; }
+  .reading-article :global(pre) { padding: 20px; border-radius: 6px; overflow-x: auto; }
   .reading-article :global(pre code) { font-size: inherit; line-height: inherit; }
   .reading-article :global(img) { border-radius: 6px; }
   :global([data-theme="dark"]) .reading-article :global(img) { filter: brightness(0.88); }
@@ -238,7 +233,6 @@ const ogImage = ogImageUrl
   @media (max-width: 639px) {
     .reading-page { padding-top: 40px; }
     .reading-title { font-size: 28px; }
-    .reading-article { font-size: 17px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
