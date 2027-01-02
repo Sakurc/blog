@@ -23,7 +23,8 @@ import {
 import config from "./astro-paper.config";
 
 export default defineConfig({
-  build: { inlineStylesheets: "always" },
+  build: { inlineStylesheets: "auto" },
+  prefetch: false,
   site: config.site.url,
   base: "/blog",
   integrations: [
@@ -68,6 +69,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    build: { assetsInlineLimit: 4096 },
   },
   env: {
     schema: {

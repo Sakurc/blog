@@ -16,7 +16,7 @@ ogImage: ../../assets/images/you-dont-have-to-be-my-answer-cover.jpg
 
 当你的生活反驳我的判断时，我愿不愿意修改答案？
 
-![作文题目](/blog/images/you-dont-have-to-be-my-answer/zuowen-timu.jpg)
+<img src="/blog/images/you-dont-have-to-be-my-answer/zuowen-timu-768.webp" srcset="/blog/images/you-dont-have-to-be-my-answer/zuowen-timu-480.webp 480w, /blog/images/you-dont-have-to-be-my-answer/zuowen-timu-768.webp 768w, /blog/images/you-dont-have-to-be-my-answer/zuowen-timu-1152.webp 1152w" sizes="(max-width: 700px) 100vw, 700px" width="1200" height="409" alt="作文题目" loading="eager" fetchpriority="high" />
 
 那个下雨的晚上，外卖软件给了我一个确定的数字：二十六分钟。
 

@@ -18,7 +18,7 @@
 
 使用 Astro 7、TypeScript 和 Tailwind CSS v4。构建时生成静态页面，部署到 GitHub Pages 的 `gh-pages` 分支。
 
-- **字体**：全站使用霞鹜文楷 GB（LXGW WenKai GB），代码区使用等宽字体。字体切片自托管于 `public/fonts/lxgw-wenkai-gb/`，浏览器按页面用字下载所需分片，无需连接 Google Fonts。
+- **字体**：全站使用霞鹜文楷 GB（LXGW WenKai GB），代码区使用等宽字体。字体切片自托管于 `public/fonts/wenkai/`，浏览器按页面用字下载所需分片，无需连接 Google Fonts。
 - **搜索**：支持站内中文子串搜索，即按输入的连续文字查找文章；空查询列出全部文章。
 - **分享图**：使用固定的 OG 图，即链接分享时显示的预览图片。文件为 `public/og-collage-v2.jpg`，尺寸 1200 × 630，已关闭动态生成。
 
